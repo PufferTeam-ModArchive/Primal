@@ -166,11 +166,12 @@ public class GuiQuest extends GuiContainerPrimal {
                 boolean hovered = Mth.isInArea(selX, selY, advX, advY, 26, 26);
 
                 if(hovered) {
+                    int color = getColor(player.player, adv);
                     if(justPressed) {
-                        if(!adv.isClaimed(player.player)) {
+                        if(!adv.isClaimed(player.player) && adv.isUnlocked(player.player)) {
                             Primal.proxy.packet.sendClaimedQuest(player.player, adv);
                         } else {
-                            if(questOpened == null) {
+                            if(questOpened == null && color != veryLockedColor) {
                                 Primal.proxy.playSound(player.player, SoundTypePrimal.soundBookOpen);
                                 questOpened = adv;
                             }
@@ -183,7 +184,6 @@ public class GuiQuest extends GuiContainerPrimal {
                     int adjX = mouseX - this.guiLeft + 13;
                     int adjY = mouseY - this.guiTop;
 
-                    int color = getColor(player.player, adv);
                     VertexModifier modifier = getModifier(color);
                     VertexModifier modifierSec = getModifierSec(color);
                     if(color == veryLockedColor) {
