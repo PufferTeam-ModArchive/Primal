@@ -8,7 +8,7 @@ import net.pufferlab.primal.Primal;
 
 public class WoodType implements IPrimalType {
 
-    private static final MetaMap.Single<Block, WoodType> blockMap = new MetaMap.Single<>();
+    private static final MetaMap.Short1<Block, WoodType> blockMap = new MetaMap.Short1<>();
 
     public String name;
     public String[] types;

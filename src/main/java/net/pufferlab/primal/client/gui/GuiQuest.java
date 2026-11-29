@@ -226,7 +226,7 @@ public class GuiQuest extends GuiContainerPrimal {
             questOpenedCache.render(tess, centerX, centerY, 0, 0, 0, 0);
 
             String info = Utils.translate(adv.infoLangKey);
-            renderText.drawLinedString(0.75F, info, Mth.floor(bookWidthOffset + centerX + 15), Mth.floor(bookHeightOffset + centerY + 12), 110, 150, 140, 12, HashUtils.getRGB(0, 0, 0), false, null);
+            renderText.drawLinedString(0.75F, info, Mth.floor(bookWidthOffset + centerX + 17), Mth.floor(bookHeightOffset + centerY + 12), 110, 150, 140, 12, HashUtils.getRGB(0, 0, 0), false, null);
         }
     }
 

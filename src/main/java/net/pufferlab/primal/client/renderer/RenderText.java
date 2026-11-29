@@ -1,15 +1,17 @@
 package net.pufferlab.primal.client.renderer;
 
+import java.awt.*;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.util.ResourceLocation;
+import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.client.helper.VertexModifier;
-import net.pufferlab.primal.utils.HashUtils;
-import net.pufferlab.primal.utils.Mth;
+import net.pufferlab.primal.utils.*;
 
+import org.joml.Vector2i;
 import org.lwjgl.opengl.GL11;
 
 public class RenderText {
@@ -20,19 +22,20 @@ public class RenderText {
         this.guiScreen = gui;
     }
 
-    public static final Map<String, TextLine[]> stringLineMap = new HashMap<>();
+    public static final MetaMap.Byte6<String, TextLine[]> stringLineMap = new MetaMap.Byte6<>();
 
     public int drawLinedString(float scale, String text, int x, int y, int maxLineX, int maxLineY, int offsetLineX,
         int offsetLineY, int color, boolean shadow, VertexModifier modifier) {
         offsetLineX = Mth.floor(offsetLineX);
         offsetLineY = Mth.floor(offsetLineY * scale);
-        String key = text + ":" + maxLineX + ":" + maxLineY + ":" + offsetLineX + ":" + offsetLineY;
-        TextLine[] array = stringLineMap.get(key);
+        TextLine[] array = stringLineMap.get(text, maxLineX, maxLineY, offsetLineX, offsetLineY);
         if (array != null) {
             return drawLinedString(scale, array, x, y, color, shadow, modifier);
         }
         String text2 = text.replace("\\n", " \n ");
-        String[] textSplit = text2.split(" ");
+        String text3 = text2.replace("[image=", " \n [image=")
+            .replace(".png]", ".png] ");
+        String[] textSplit = text3.split(" ");
         int offsetX = 0;
         float charactersLength = 0;
         int offsetY = 0;
@@ -49,6 +52,21 @@ public class RenderText {
                 newLine = false;
             } else {
                 newLine = true;
+            }
+            if (word.startsWith("[image=") && word.endsWith(".png]")) {
+                String image = word.substring(7, word.length() - 1);
+                ImageLine line = new ImageLine(this, offsetY, offsetX, maxLineX, image);
+                builderRender.add(line);
+                if (offsetY + line.height >= maxLineY) {
+                    offsetY = 0;
+                    offsetX += offsetLineX;
+                    line.yOffset = offsetY;
+                    line.xOffset = offsetX;
+                }
+                offsetY += line.height + offsetLineY;
+                indexStart = i + 1;
+                charactersLength = 0;
+                continue;
             }
             if (offsetY >= maxLineY) {
                 offsetY = 0;
@@ -78,7 +96,7 @@ public class RenderText {
         }
         builderRender.add(new StringTextLine(builder.toString(), this, offsetY, offsetX));
         array = builderRender.toArray(new TextLine[0]);
-        stringLineMap.put(key, array);
+        stringLineMap.put(text, maxLineX, maxLineY, offsetLineX, offsetLineY, array);
         drawLinedString(scale, array, x, y, color, shadow, modifier);
         return 0;
     }
@@ -96,6 +114,10 @@ public class RenderText {
         }
 
         public void render(int x, int y, int color, boolean shadow, VertexModifier modifier) {}
+
+        public boolean scale() {
+            return true;
+        }
     }
 
     public static class StringTextLine extends TextLine {
@@ -113,13 +135,97 @@ public class RenderText {
         }
     }
 
+    public static class ImageLine extends TextLine {
+
+        public ResourceLocation resourceLocation;
+        public int textureX;
+        public int textureY;
+        public int width;
+        public int height;
+        public float f;
+        public float f1;
+        public float zLevel;
+
+        public ImageLine(RenderText renderText, int yOffset, int xOffset, int maxLineX, String image) {
+            this(
+                renderText,
+                yOffset,
+                xOffset,
+                maxLineX,
+                new ResourceLocation(Primal.MODID, "textures/gui/container/images/" + image.toLowerCase()));
+        }
+
+        public ImageLine(RenderText renderText, int yOffset, int xOffset, int maxLineX,
+            ResourceLocation imageLocation) {
+            super(renderText, yOffset, xOffset);
+            Vector2i dimension = IOUtils.getImageResolution(imageLocation);
+            this.resourceLocation = imageLocation;
+            this.width = dimension.x;
+            this.height = dimension.y;
+            if (dimension.x > maxLineX) {
+                float factor = (float) maxLineX / (float) dimension.x;
+                this.width = maxLineX;
+                this.height = Mth.floor(this.height * factor);
+            }
+            this.textureX = 0;
+            this.textureY = 0;
+            this.f = 1.0F / this.width;
+            this.f1 = 1.0F / this.height;
+            this.zLevel = renderText.guiScreen.zLevel;
+        }
+
+        @Override
+        public void render(int x, int y, int color, boolean shadow, VertexModifier modifier) {
+            this.renderText.guiScreen.mc.getTextureManager()
+                .bindTexture(resourceLocation);
+            drawTexturedModalRect(x, y);
+        }
+
+        public void drawTexturedModalRect(float x, float y) {
+            Tessellator tessellator = Tessellator.instance;
+            tessellator.startDrawingQuads();
+            tessellator.addVertexWithUV(
+                (double) (x + 0),
+                (double) (y + height),
+                (double) this.zLevel,
+                (double) ((float) (textureX + 0) * f),
+                (double) ((float) (textureY + height) * f1));
+            tessellator.addVertexWithUV(
+                (double) (x + width),
+                (double) (y + height),
+                (double) this.zLevel,
+                (double) ((float) (textureX + width) * f),
+                (double) ((float) (textureY + height) * f1));
+            tessellator.addVertexWithUV(
+                (double) (x + width),
+                (double) (y + 0),
+                (double) this.zLevel,
+                (double) ((float) (textureX + width) * f),
+                (double) ((float) (textureY + 0) * f1));
+            tessellator.addVertexWithUV(
+                (double) (x + 0),
+                (double) (y + 0),
+                (double) this.zLevel,
+                (double) ((float) (textureX + 0) * f),
+                (double) ((float) (textureY + 0) * f1));
+            tessellator.draw();
+        }
+
+        @Override
+        public boolean scale() {
+            return false;
+        }
+    }
+
     public int drawLinedString(float scale, TextLine[] text, int x, int y, int color, boolean shadow,
         VertexModifier modifier) {
         for (int i = 0; i < text.length; i++) {
             TextLine line = text[i];
             GL11.glPushMatrix();
             GL11.glTranslatef(x + line.xOffset, y + line.yOffset, 0);
-            GL11.glScalef(scale, scale, 1.0F);
+            if (line.scale()) {
+                GL11.glScalef(scale, scale, 1.0F);
+            }
 
             line.render(0, 0, color, shadow, modifier);
 

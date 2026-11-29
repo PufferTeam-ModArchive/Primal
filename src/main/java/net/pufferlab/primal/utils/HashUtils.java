@@ -150,6 +150,16 @@ public class HashUtils {
         return packed & 0xFFFF;
     }
 
+    public static long packBytes(int a, int b, int c, int d, int e, int f, int g, int h) {
+        return ((long) (a & 0xFF) << 56) | ((long) (b & 0xFF) << 48)
+            | ((long) (c & 0xFF) << 40)
+            | ((long) (d & 0xFF) << 32)
+            | ((long) (e & 0xFF) << 24)
+            | ((long) (f & 0xFF) << 16)
+            | ((long) (g & 0xFF) << 8)
+            | (long) (h & 0xFF);
+    }
+
     // Boolean
     public static int packBool(int packed, int index, boolean value) {
         if (value) {

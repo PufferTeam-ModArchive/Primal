@@ -187,7 +187,7 @@ public class StoneType implements IPrimalType {
         }
     }
 
-    private static final MetaMap.Single<Block, StoneType> typeMap = new MetaMap.Single<>();
+    private static final MetaMap.Short1<Block, StoneType> typeMap = new MetaMap.Short1<>();
 
     public static void registerStone(StoneType[] stoneTypes, Block block) {
         for (int i = 0; i < stoneTypes.length; i++) {

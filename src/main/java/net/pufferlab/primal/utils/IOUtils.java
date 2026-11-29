@@ -1,5 +1,7 @@
 package net.pufferlab.primal.utils;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.URL;
 import java.net.URLConnection;
@@ -11,14 +13,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import javax.imageio.ImageIO;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.IResource;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.JsonToNBT;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ResourceLocation;
 import net.pufferlab.primal.Primal;
 
 import org.apache.commons.io.FileUtils;
+import org.joml.Vector2i;
 
 import com.google.gson.*;
 
@@ -216,6 +224,21 @@ public class IOUtils {
             sb.append(String.format("%02x", b));
         }
         return sb.toString();
+    }
+
+    public static Vector2i getImageResolution(ResourceLocation location) {
+        try {
+            IResource resource = Minecraft.getMinecraft()
+                .getResourceManager()
+                .getResource(location);
+
+            try (InputStream stream = resource.getInputStream()) {
+                BufferedImage image = ImageIO.read(stream);
+                return new Vector2i(image.getWidth(), image.getHeight());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static ByteBuf getBuffer() {

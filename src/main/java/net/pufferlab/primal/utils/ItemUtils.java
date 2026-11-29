@@ -29,7 +29,7 @@ public class ItemUtils {
     private static final Map<String, ItemStack> itemCache = new HashMap<>();
     private static final Map<String, FluidStack> fluidCache = new HashMap<>();
     private static final Map<String, ItemStack> modItemCache = new HashMap<>();
-    private static final MetaMap.Single<Item, String> modNameCache = new MetaMap.Single<>();
+    private static final MetaMap.Short1<Item, String> modNameCache = new MetaMap.Short1<>();
     private static final Map<String, ItemStack> oreDictCache = new HashMap<>();
     private static final List<String> hideFilter = new ArrayList<>();
     private static final List<ItemStack> itemHideFilter = new ArrayList<>();
