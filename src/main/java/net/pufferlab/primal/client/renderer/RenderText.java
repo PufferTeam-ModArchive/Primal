@@ -3,6 +3,7 @@ package net.pufferlab.primal.client.renderer;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringJoiner;
 
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.Tessellator;
@@ -40,7 +41,6 @@ public class RenderText {
         float charactersLength = 0;
         int offsetY = 0;
         int indexStart = 0;
-        StringBuilder builder = new StringBuilder();
         List<TextLine> builderRender = new ArrayList<>();
         for (int i = 0; i < textSplit.length; i++) {
             String word = textSplit[i];
@@ -73,32 +73,29 @@ public class RenderText {
                 offsetX += offsetLineX;
             }
             if (charactersLength >= maxLineX || newLine) {
-                builder.setLength(0);
-                for (int j = indexStart; j < i; j++) {
-                    if (!textSplit[j].equals("\n")) {
-                        builder.append(textSplit[j])
-                            .append(" ");
-                    }
-                }
-                TextLine line = new StringTextLine(builder.toString(), this, offsetY, offsetX);
+                TextLine line = new StringTextLine(joinString(textSplit, " ", indexStart, i), this, offsetY, offsetX);
                 builderRender.add(line);
                 charactersLength = wordWidth;
                 indexStart = i;
                 offsetY += offsetLineY;
             }
         }
-        builder.setLength(0);
-        for (int j = indexStart; j < textSplit.length; j++) {
-            if (!textSplit[j].equals("\n")) {
-                builder.append(textSplit[j])
-                    .append(" ");
-            }
-        }
-        builderRender.add(new StringTextLine(builder.toString(), this, offsetY, offsetX));
+        builderRender
+            .add(new StringTextLine(joinString(textSplit, " ", indexStart, textSplit.length), this, offsetY, offsetX));
         array = builderRender.toArray(new TextLine[0]);
         stringLineMap.put(text, maxLineX, maxLineY, offsetLineX, offsetLineY, array);
         drawLinedString(scale, array, x, y, color, shadow, modifier);
         return 0;
+    }
+
+    public static String joinString(String[] string, String delimiter, int min, int max) {
+        StringJoiner joiner = new StringJoiner(delimiter);
+        for (int j = min; j < max; j++) {
+            if (!string[j].equals("\n")) {
+                joiner.add(string[j]);
+            }
+        }
+        return joiner.toString();
     }
 
     public static class TextLine {
