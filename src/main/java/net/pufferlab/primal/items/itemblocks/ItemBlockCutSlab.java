@@ -82,7 +82,7 @@ public class ItemBlockCutSlab extends ItemBlock implements IMetaItem, IPrimalIte
                 if (world.checkNoEntityCollision(this.fullBlock.getCollisionBoundingBoxFromPool(world, x, y, z))
                     && world.setBlock(x, y, z, this.fullBlock, 0, 3)) {
                     Primal.proxy.packet.sendMaterialPacket(world, x, y, z, field_150939_a, stack.getItemDamage());
-                    BlockUtils.playSound(world, x, y, z, this.fullBlock);
+                    Primal.proxy.playSound(world, x, y, z, this.fullBlock);
                     --stack.stackSize;
                     return true;
                 }
@@ -98,7 +98,7 @@ public class ItemBlockCutSlab extends ItemBlock implements IMetaItem, IPrimalIte
                         Primal.proxy.packet
                             .sendMaterialPacket(world, x, y, z, field_150939_a, stack.getItemDamage(), materialID);
                     }
-                    BlockUtils.playSound(world, x, y, z, this.fullBlock);
+                    Primal.proxy.playSound(world, x, y, z, this.fullBlock);
                     --stack.stackSize;
                     return true;
                 }
@@ -166,7 +166,7 @@ public class ItemBlockCutSlab extends ItemBlock implements IMetaItem, IPrimalIte
             if (world.checkNoEntityCollision(this.fullBlock.getCollisionBoundingBoxFromPool(world, x, y, z))
                 && world.setBlock(x, y, z, this.fullBlock, 0, 3)) {
                 Primal.proxy.packet.sendMaterialPacket(world, x, y, z, field_150939_a, stack.getItemDamage());
-                BlockUtils.playSound(world, x, y, z, this.fullBlock);
+                Primal.proxy.playSound(world, x, y, z, this.fullBlock);
                 --stack.stackSize;
             }
             return true;
@@ -181,7 +181,7 @@ public class ItemBlockCutSlab extends ItemBlock implements IMetaItem, IPrimalIte
                     Primal.proxy.packet
                         .sendMaterialPacket(world, x, y, z, field_150939_a, stack.getItemDamage(), materialID);
                 }
-                BlockUtils.playSound(world, x, y, z, this.fullBlock);
+                Primal.proxy.playSound(world, x, y, z, this.fullBlock);
                 --stack.stackSize;
             }
             return true;

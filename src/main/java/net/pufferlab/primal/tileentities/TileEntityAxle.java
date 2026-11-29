@@ -5,6 +5,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.HashUtils;
 import net.pufferlab.primal.utils.ItemUtils;
@@ -75,7 +76,7 @@ public class TileEntityAxle extends TileEntityMotion {
         if (BlockUtils.isSidePositive(side)) {
             this.hasGearPos = !this.hasGearPos;
             if (this.hasGearPos) {
-                BlockUtils.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
+                Primal.proxy.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
                 player.getHeldItem().stackSize--;
             } else {
                 player.inventory.addItemStackToInventory(gear.copy());
@@ -83,7 +84,7 @@ public class TileEntityAxle extends TileEntityMotion {
         } else {
             this.hasGearNeg = !this.hasGearNeg;
             if (this.hasGearNeg) {
-                BlockUtils.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
+                Primal.proxy.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
                 player.getHeldItem().stackSize--;
             } else {
                 player.inventory.addItemStackToInventory(gear.copy());
@@ -99,7 +100,7 @@ public class TileEntityAxle extends TileEntityMotion {
             this.hasBracket = !this.hasBracket;
             this.facingMeta = facing;
             if (this.hasBracket) {
-                BlockUtils.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
+                Primal.proxy.playSound(this.worldObj, this.xCoord, this.yCoord, this.zCoord, Blocks.log);
                 player.getHeldItem().stackSize--;
             } else {
                 player.inventory.addItemStackToInventory(bracket.copy());

@@ -17,6 +17,8 @@ public class SoundTypePrimal extends Block.SoundType {
     public static final SoundTypePrimal soundQuernGrinding = new SoundTypePrimal("grinding.quern", 1.0F, 1.2F);
     public static final SoundTypePrimal soundSoilSlide = new SoundTypePrimal("sliding.soil", 0.8F, 1.0F);
     public static final SoundTypePrimal soundAnvilHit = new SoundTypePrimal("hit.anvil", 1.0F, 1.0F, false);
+    public static final SoundTypePrimal soundBookOpen = new SoundTypePrimal("open.book", 1.0F, 1.0F);
+    public static final SoundTypePrimal soundBookClose = new SoundTypePrimal("close.book", 1.0F, 1.0F);
 
     public static final Random rand = new Random();
 

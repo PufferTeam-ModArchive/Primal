@@ -18,7 +18,6 @@ import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.Registry;
 import net.pufferlab.primal.client.models.ModelBloomery;
 import net.pufferlab.primal.tileentities.TileEntityBloomery;
-import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.HeatUtils;
 import net.pufferlab.primal.utils.ItemUtils;
 import net.pufferlab.primal.utils.Utils;
@@ -71,7 +70,7 @@ public class BlockBloomery extends BlockContainerPrimal {
         TileEntity te = worldIn.getTileEntity(x, y, z);
         if (te instanceof TileEntityBloomery tef) {
             if (Utils.containsOreDict(heldItem, Constants.charcoalPileOreDicts) && tef.canBeFueled()) {
-                BlockUtils.playSound(worldIn, x, y, z, Registry.charcoal_pile);
+                Primal.proxy.playSound(worldIn, x, y, z, Registry.charcoal_pile);
                 tef.addFuel();
                 tef.addInventorySlotContentsUpdate(tef.getCurrentFuelStages(), player);
                 tef.sendFuelUpdate();

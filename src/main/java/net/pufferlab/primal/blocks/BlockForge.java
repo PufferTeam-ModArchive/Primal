@@ -14,7 +14,6 @@ import net.pufferlab.primal.Mods;
 import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.Registry;
 import net.pufferlab.primal.tileentities.TileEntityForge;
-import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.HeatUtils;
 import net.pufferlab.primal.utils.ItemUtils;
 import net.pufferlab.primal.utils.Utils;
@@ -72,7 +71,7 @@ public class BlockForge extends BlockContainerPrimal implements RPLECustomBlockB
         TileEntity te = worldIn.getTileEntity(x, y, z);
         if (te instanceof TileEntityForge tef) {
             if (Utils.containsOreDict(heldItem, Constants.charcoalPileOreDicts) && tef.canBeFueled()) {
-                BlockUtils.playSound(worldIn, x, y, z, Registry.charcoal_pile);
+                Primal.proxy.playSound(worldIn, x, y, z, Registry.charcoal_pile);
                 tef.addFuel();
                 tef.addInventorySlotContentsUpdate(tef.getCurrentFuelStages(), player);
                 tef.sendFuelUpdate();

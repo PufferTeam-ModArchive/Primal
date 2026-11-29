@@ -29,6 +29,7 @@ import net.pufferlab.primal.tileentities.*;
 import net.pufferlab.primal.utils.HeatUtils;
 import net.pufferlab.primal.utils.IdentifierMap;
 import net.pufferlab.primal.utils.Mth;
+import net.pufferlab.primal.utils.SoundTypePrimal;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -333,5 +334,10 @@ public class ClientProxy extends CommonProxy {
                 }
             }
         }
+    }
+
+    @Override
+    public void playSound(EntityPlayer player, SoundTypePrimal sound) {
+        getClientPlayer().playSound(sound.getPath(), sound.getVolume(), sound.getPitch());
     }
 }

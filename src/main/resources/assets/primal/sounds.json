@@ -144,5 +144,35 @@
                 "stream": false
             }
         ]
+    },
+    "open.book": {
+        "category": "master",
+        "sounds": [
+            {
+                "name": "book/open1",
+                "stream": false
+            },
+            {
+                "name": "book/open2",
+                "stream": false
+            },
+            {
+                "name": "book/open3",
+                "stream": false
+            }
+        ]
+    },
+    "close.book": {
+        "category": "master",
+        "sounds": [
+            {
+                "name": "book/close1",
+                "stream": false
+            },
+            {
+                "name": "book/close2",
+                "stream": false
+            }
+        ]
     }
 }

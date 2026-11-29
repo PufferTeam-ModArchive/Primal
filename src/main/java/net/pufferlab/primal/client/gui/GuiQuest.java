@@ -13,6 +13,7 @@ import net.pufferlab.primal.inventory.ContainerQuest;
 import net.pufferlab.primal.quests.QuestType;
 import net.pufferlab.primal.utils.HashUtils;
 import net.pufferlab.primal.utils.Mth;
+import net.pufferlab.primal.utils.SoundTypePrimal;
 import net.pufferlab.primal.utils.Utils;
 
 import org.joml.Matrix4f;
@@ -29,14 +30,13 @@ public class GuiQuest extends GuiContainerPrimal {
     public boolean justPressed;
     public boolean pressed;
 
-    public int mouseX;
-    public int mouseY;
+    public int lastMouseX;
+    public int lastMouseY;
     public int offsetX;
     public int offsetY;
     public int lastOffsetX;
     public int lastOffsetY;
 
-    public boolean hasQuestOpened;
     public QuestType questOpened;
     public static final VertexCache questOpenedCache = new VertexCache().setStartDrawing(true);
 
@@ -47,7 +47,6 @@ public class GuiQuest extends GuiContainerPrimal {
         this.player = inv;
         this.xSize = 376;
         this.ySize = 386;
-        questOpenedCache.reset();
         updateRendering();
     }
 
@@ -69,8 +68,8 @@ public class GuiQuest extends GuiContainerPrimal {
         justPressed = false;
         if(Mouse.isButtonDown(0)) {
             if(!pressed) {
-                this.mouseX = mouseX;
-                this.mouseY = mouseY;
+                this.lastMouseX = mouseX;
+                this.lastMouseY = mouseY;
                 justPressed = true;
                 pressed = true;
             }
@@ -83,8 +82,8 @@ public class GuiQuest extends GuiContainerPrimal {
         }
 
         if(pressed) {
-            this.offsetX = (mouseX - this.mouseX) + this.lastOffsetX;
-            this.offsetY = (mouseY - this.mouseY) + this.lastOffsetY;
+            this.offsetX = (mouseX - this.lastMouseX) + this.lastOffsetX;
+            this.offsetY = (mouseY - this.lastMouseY) + this.lastOffsetY;
         }
     }
 
@@ -156,60 +155,78 @@ public class GuiQuest extends GuiContainerPrimal {
             VertexModifier modifier = getModifier(color);
             this.drawSimpleItemStack(advX + 5, advY + 5, adv.stack, color, modifier);
         }
-        for (QuestType adv : QuestType.values()) {
-            int advX = guiX + (adv.x * 26);
-            int advY = guiY + (adv.y * 26);
+        if(questOpened == null) {
+            for (QuestType adv : QuestType.values()) {
+                int advX = guiX + (adv.x * 26);
+                int advY = guiY + (adv.y * 26);
 
-            int selX = mouseX - this.guiLeft;
-            int selY = mouseY - this.guiTop;
+                int selX = mouseX - this.guiLeft;
+                int selY = mouseY - this.guiTop;
 
-            boolean hovered = selX >= advX && selX < advX + 26
-                && selY >= advY && selY < advY + 26;
+                boolean hovered = Mth.isInArea(selX, selY, advX, advY, 26, 26);
 
-            if(hovered) {
-                if(justPressed) {
-                    Primal.proxy.packet.sendClaimedQuest(player.player, adv);
-                    if(questOpened != adv) {
-                        hasQuestOpened = true;
-                        questOpened = adv;
-                        questOpenedCache.reset();
+                if(hovered) {
+                    if(justPressed) {
+                        if(!adv.isClaimed(player.player)) {
+                            Primal.proxy.packet.sendClaimedQuest(player.player, adv);
+                        } else {
+                            if(questOpened == null) {
+                                Primal.proxy.playSound(player.player, SoundTypePrimal.soundBookOpen);
+                                questOpened = adv;
+                            }
+                        }
+                        justPressed = false;
                     }
+                    String name = Utils.translate(adv.nameLangKey);
+                    String desc = Utils.translate(adv.descLangKey);
+
+                    int adjX = mouseX - this.guiLeft + 13;
+                    int adjY = mouseY - this.guiTop;
+
+                    int color = getColor(player.player, adv);
+                    VertexModifier modifier = getModifier(color);
+                    VertexModifier modifierSec = getModifierSec(color);
+                    if(color == veryLockedColor) {
+                        name = "???";
+                        desc = "???";
+                    }
+
+                    int length = Math.max(Math.max(renderText.getStringWidth(name), renderText.getStringWidth(desc)), 120);
+                    int width = 24;
+
+                    this.drawGradientRect(adjX - 3, adjY - 3, adjX + length + 3, adjY + width + 3, -1073741824, -1073741824);
+                    renderText.drawStringWithShadow(name, adjX, adjY + 2, color, modifier);
+                    renderText.drawStringWithShadow(desc, adjX, adjY + 15, color, modifierSec);
                 }
-                String name = Utils.translate(adv.nameLangKey);
-                String desc = Utils.translate(adv.descLangKey);
-
-                int adjX = mouseX - this.guiLeft + 13;
-                int adjY = mouseY - this.guiTop;
-
-                int color = getColor(player.player, adv);
-                VertexModifier modifier = getModifier(color);
-                VertexModifier modifierSec = getModifierSec(color);
-                if(color == veryLockedColor) {
-                    name = "???";
-                    desc = "???";
-                }
-
-                int length = Math.max(Math.max(getStringWidth(name), getStringWidth(desc)), 120);
-                int width = 24;
-
-                this.drawGradientRect(adjX - 3, adjY - 3, adjX + length + 3, adjY + width + 3, -1073741824, -1073741824);
-                drawStringWithShadow(name, adjX, adjY + 2, color, modifier);
-                drawStringWithShadow(desc, adjX, adjY + 15, color, modifierSec);
             }
         }
         this.mc.getTextureManager()
             .bindTexture(textureQuest);
-        if(hasQuestOpened && questOpened != null) {
+        if(questOpened != null) {
+            this.drawDefaultBackground();
             QuestType adv = questOpened;
+            int bookWidth = 295;
+            int bookHeight = 180;
+            double bookWidthOffset = -((double) bookWidth / 2) + 10;
+            double bookHeightOffset = -((double) bookHeight / 2);
+            int selX = mouseX - this.guiLeft;
+            int selY = mouseY - this.guiTop;
+            boolean hoveredBook = Mth.isInArea(selX, selY, bookWidthOffset + centerX, bookHeightOffset + centerY, bookWidth, bookHeight);
+            if(!hoveredBook) {
+                if(justPressed) {
+                    Primal.proxy.playSound(player.player, SoundTypePrimal.soundBookClose);
+                    questOpened = null;
+                    justPressed = false;
+                }
+            }
             if(questOpenedCache.isEmpty()) {
-                int bookWidth = 295;
-                int bookHeight = 180;
-                double bookWidthOffset = -((double) bookWidth / 2);
-                double bookHeightOffset = -((double) bookHeight / 2);
                 drawTexturedModalRect(0, 0, bookWidthOffset, bookHeightOffset, 0, 52, bookWidth, bookHeight, bookColor, null, questOpenedCache);
                 drawTexturedModalRect(0, 0, bookWidthOffset, bookHeightOffset, 0, 233, bookWidth, bookHeight, unlockedColor, null, questOpenedCache);
             }
             questOpenedCache.render(tess, centerX, centerY, 0, 0, 0, 0);
+
+            String info = Utils.translate(adv.infoLangKey);
+            renderText.drawLinedString(0.75F, info, Mth.floor(bookWidthOffset + centerX + 15), Mth.floor(bookHeightOffset + centerY + 12), 110, 150, 140, 12, HashUtils.getRGB(0, 0, 0), false, null);
         }
     }
 

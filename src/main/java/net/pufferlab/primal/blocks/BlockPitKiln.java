@@ -70,9 +70,9 @@ public class BlockPitKiln extends BlockContainerPrimal {
                 if ((Utils.containsOreDict(heldItem, "straw") && meta >= 0 && meta <= 4)
                     || (Utils.containsOreDict(heldItem, Constants.logPileOreDicts) && meta >= 5 && meta <= 7)) {
                     if (meta <= 4) {
-                        BlockUtils.playSound(worldIn, x, y, z, Registry.thatch);
+                        Primal.proxy.playSound(worldIn, x, y, z, Registry.thatch);
                     } else {
-                        BlockUtils.playSound(worldIn, x, y, z, Registry.log_pile);
+                        Primal.proxy.playSound(worldIn, x, y, z, Registry.log_pile);
                     }
                     tef.addInventorySlotContentsUpdate(5 + meta, player);
                     worldIn.setBlockMetadataWithNotify(x, y, z, meta + 1, 2);

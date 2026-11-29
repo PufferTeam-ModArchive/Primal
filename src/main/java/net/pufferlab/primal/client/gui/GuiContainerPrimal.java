@@ -10,11 +10,14 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.pufferlab.primal.client.helper.VertexModifier;
+import net.pufferlab.primal.client.renderer.RenderText;
 import net.pufferlab.primal.utils.HashUtils;
 
 import org.lwjgl.opengl.GL11;
 
 public abstract class GuiContainerPrimal extends GuiContainer {
+
+    public RenderText renderText = new RenderText(this);
 
     protected List<net.minecraft.client.gui.GuiButton> invButtonList = new ArrayList<>();
 
@@ -35,27 +38,6 @@ public abstract class GuiContainerPrimal extends GuiContainer {
         GL11.glColor4f(r, g, b, 1.0F);
         drawSimpleItemStack(x, y, stack);
         itemRender.renderWithColor = true;
-    }
-
-    public int drawStringWithShadow(String text, int x, int y, int color, VertexModifier modifier) {
-        float r = HashUtils.getR(color);
-        float g = HashUtils.getG(color);
-        float b = HashUtils.getB(color);
-        if (modifier != null) {
-            r = modifier.getR(r);
-            g = modifier.getG(g);
-            b = modifier.getB(b);
-        }
-        int newColor = HashUtils.getRGB(r, g, b);
-        return drawStringWithShadow(text, x, y, newColor);
-    }
-
-    public int drawStringWithShadow(String text, int x, int y, int color) {
-        return fontRendererObj.drawString(text, x, y, color, true);
-    }
-
-    public int getStringWidth(String string) {
-        return this.fontRendererObj.getStringWidth(string);
     }
 
     public void drawSimpleItemStack(int x, int y, ItemStack stack) {

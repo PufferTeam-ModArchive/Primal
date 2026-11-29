@@ -98,6 +98,14 @@ public class Mth {
         return (v + 1.0F) / 2.0F;
     }
 
+    public static boolean isInArea(int selX, int selY, int areaX, int areaY, int areaWidth, int areaHeight) {
+        return selX >= areaX && selX < areaX + areaWidth && selY >= areaY && selY < areaY + areaHeight;
+    }
+
+    public static boolean isInArea(int selX, int selY, double areaX, double areaY, int areaWidth, int areaHeight) {
+        return selX >= areaX && selX < areaX + areaWidth && selY >= areaY && selY < areaY + areaHeight;
+    }
+
     public static int toInt(long value) {
         if ((int) value != value) {
             return Integer.MAX_VALUE;

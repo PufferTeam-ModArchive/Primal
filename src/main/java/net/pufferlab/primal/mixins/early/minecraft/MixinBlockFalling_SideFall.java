@@ -8,6 +8,7 @@ import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.SoundTypePrimal;
 
@@ -64,7 +65,7 @@ public abstract class MixinBlockFalling_SideFall extends Block {
                         moved = true;
                     }
                     if (moved) {
-                        BlockUtils.playSound(worldIn, x, y, z, SoundTypePrimal.soundSoilSlide);
+                        Primal.proxy.playSound(worldIn, x, y, z, SoundTypePrimal.soundSoilSlide);
                         cir.cancel();
                     }
                 }

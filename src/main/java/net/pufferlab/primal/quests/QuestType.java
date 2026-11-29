@@ -28,6 +28,7 @@ public class QuestType {
     public final String name;
     public final String nameLangKey;
     public final String descLangKey;
+    public final String infoLangKey;
     public ItemStack stack;
     public int x;
     public int y;
@@ -38,6 +39,7 @@ public class QuestType {
         this.name = name;
         this.nameLangKey = "quest." + Primal.MODID + "." + this.name + ".name";
         this.descLangKey = "quest." + Primal.MODID + "." + this.name + ".desc";
+        this.infoLangKey = "quest." + Primal.MODID + "." + this.name + ".info";
         this.x = x;
         this.y = y * -1;
     }

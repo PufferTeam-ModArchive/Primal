@@ -21,7 +21,6 @@ import net.pufferlab.primal.items.itemblocks.ItemBlockCampfire;
 import net.pufferlab.primal.recipes.CampfireRecipe;
 import net.pufferlab.primal.tileentities.TileEntityCampfire;
 import net.pufferlab.primal.tileentities.TileEntityInventory;
-import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.ItemUtils;
 import net.pufferlab.primal.utils.Utils;
 
@@ -100,9 +99,9 @@ public class BlockCampfire extends BlockContainerPrimal implements RPLECustomBlo
                 || (Utils.containsOreDict(heldItem, "kindling") && !tef.hasFuel())) {
                 tef.addFuel();
                 if (tef.hasFuel()) {
-                    BlockUtils.playSound(worldIn, x, y, z, Registry.log_pile);
+                    Primal.proxy.playSound(worldIn, x, y, z, Registry.log_pile);
                 } else {
-                    BlockUtils.playSound(worldIn, x, y, z, Registry.thatch);
+                    Primal.proxy.playSound(worldIn, x, y, z, Registry.thatch);
                 }
                 tef.addInventorySlotContentsUpdate(tef.getCurrentFuelStages(), player);
                 tef.markDirty();

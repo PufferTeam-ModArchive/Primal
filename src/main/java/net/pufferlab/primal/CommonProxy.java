@@ -17,6 +17,7 @@ import net.pufferlab.primal.inventory.*;
 import net.pufferlab.primal.network.NetworkPacket;
 import net.pufferlab.primal.recipes.KnappingType;
 import net.pufferlab.primal.utils.IdentifierMap;
+import net.pufferlab.primal.utils.SoundTypePrimal;
 import net.pufferlab.primal.world.ChunkLoadingCallback;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -231,6 +232,30 @@ public class CommonProxy implements IGuiHandler {
 
     public void renderFX(World world, int x, int y, int z, Block block, int meta, int side,
         List<AxisAlignedBB> boundingBox) {}
+
+    public void playSound(World world, int x, int y, int z, Block block) {
+        world.playSoundEffect(
+            x + 0.5f,
+            y + 0.5f,
+            z + 0.5f,
+            block.stepSound.func_150496_b(),
+            (block.stepSound.getVolume() + 1.0F) / 2.0F,
+            block.stepSound.getPitch() * 0.8F);
+    }
+
+    public void playSound(World world, int x, int y, int z, SoundTypePrimal stepSound) {
+        world.playSoundEffect(
+            x + 0.5f,
+            y + 0.5f,
+            z + 0.5f,
+            stepSound.getPath(),
+            (stepSound.getVolume() + 1.0F) / 2.0F,
+            stepSound.getPitch() * 0.8F);
+    }
+
+    public void playSound(EntityPlayer player, SoundTypePrimal sound) {
+        player.worldObj.playSoundAtEntity(player, sound.getPath(), sound.getVolume(), sound.getPitch());
+    }
 
     public <T extends IMessage> void sendPacketToClient(T object) {
         Primal.network.sendToAll(object);

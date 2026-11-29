@@ -94,7 +94,7 @@ public class ToolHandler implements IEventHandler {
                 farmland = block2.getFarmlandBlock();
             }
             if (farmland != null) {
-                BlockUtils.playSound(event.world, event.x, event.y, event.z, Blocks.farmland);
+                Primal.proxy.playSound(event.world, event.x, event.y, event.z, Blocks.farmland);
                 event.world.setBlock(event.x, event.y, event.z, farmland, meta, 2);
                 Block block2 = event.world.getBlock(event.x, event.y, event.z);
                 block2.onBlockPlacedBy(event.world, event.x, event.y, event.z, event.entityPlayer, event.current);
@@ -131,7 +131,7 @@ public class ToolHandler implements IEventHandler {
                         path = block2.getPathBlock();
                     }
                     if (path != null) {
-                        BlockUtils.playSound(world, event.x, event.y, event.z, Blocks.dirt);
+                        Primal.proxy.playSound(world, event.x, event.y, event.z, Blocks.dirt);
                         world.setBlock(event.x, event.y, event.z, path, meta, 2);
                         heldItem.damageItem(1, event.entityPlayer);
                         event.entityPlayer.swingItem();
@@ -156,7 +156,7 @@ public class ToolHandler implements IEventHandler {
                         ItemStack droppedStack = new ItemStack(woodType.bark, 1, woodType.barkMeta);
                         world.setBlock(event.x, event.y, event.z, target, targetMeta, 2);
                         heldItem.damageItem(1, event.entityPlayer);
-                        BlockUtils.playSound(event.world, event.x, event.y, event.z, block);
+                        Primal.proxy.playSound(event.world, event.x, event.y, event.z, block);
 
                         event.entityPlayer.swingItem();
                         if (!world.isRemote) {

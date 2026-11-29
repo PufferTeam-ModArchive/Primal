@@ -71,9 +71,9 @@ public class BlockOven extends BlockCampfire {
             worldIn.setBlockMetadataWithNotify(x, y, z, meta + 1, 2);
             TileEntity te = worldIn.getTileEntity(x, y, z);
             if (meta == 0) {
-                BlockUtils.playSound(worldIn, x, y, z, Registry.thatch);
+                Primal.proxy.playSound(worldIn, x, y, z, Registry.thatch);
             } else {
-                BlockUtils.playSound(worldIn, x, y, z, Registry.log_pile);
+                Primal.proxy.playSound(worldIn, x, y, z, Registry.log_pile);
             }
             if (te instanceof TileEntityCampfire tef) {
                 tef.addInventorySlotContentsUpdate(meta + 1, player);
