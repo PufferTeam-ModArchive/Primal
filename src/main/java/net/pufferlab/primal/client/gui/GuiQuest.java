@@ -168,7 +168,7 @@ public class GuiQuest extends GuiContainerPrimal {
                 if(hovered) {
                     int color = getColor(player.player, adv);
                     if(justPressed) {
-                        if(!adv.isClaimed(player.player) && adv.isUnlocked(player.player)) {
+                        if(color == flickeringColor) {
                             Primal.proxy.packet.sendClaimedQuest(player.player, adv);
                         } else {
                             if(questOpened == null && color != veryLockedColor) {
@@ -232,14 +232,11 @@ public class GuiQuest extends GuiContainerPrimal {
 
 
     public static int getColor(EntityPlayer player, QuestType adv) {
-        boolean claimed = adv.isClaimed(player);
-        boolean unlocked = adv.isUnlocked(player);
-        boolean canBeUnlocked = adv.canBeUnlocked(player);
-        if(claimed) {
+        if(adv.isClaimed(player)) {
             return unlockedColor;
-        } else if(unlocked) {
+        } else if(adv.isUnlocked(player)) {
             return flickeringColor;
-        } else if(canBeUnlocked) {
+        } else if(adv.canBeUnlocked(player)) {
             return lockedColor;
         } else {
             return veryLockedColor;
