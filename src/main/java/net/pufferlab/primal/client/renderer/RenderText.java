@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.client.gui.GuiScreen;
-import net.pufferlab.primal.Primal;
 import net.pufferlab.primal.client.helper.VertexModifier;
 import net.pufferlab.primal.utils.HashUtils;
 import net.pufferlab.primal.utils.Mth;
@@ -46,10 +45,8 @@ public class RenderText {
             float wordWidth = 1.0F;
             if (!word.equals("\n")) {
                 wordWidth = getStringWidth(word) * scale;
-                Primal.debugLog(word + ":" + wordWidth);
                 charactersLength += wordWidth;
                 newLine = false;
-                Primal.debugLog(charactersLength);
             } else {
                 newLine = true;
             }
