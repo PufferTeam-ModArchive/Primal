@@ -173,6 +173,7 @@ public class Registry {
     public static final Item straw_sandals;
     public static final Item firestarter;
     public static final Item bucket;
+    public static final Item guide_book;
     public static final Item.ToolMaterial toolFlint;
     public static final Item.ToolMaterial toolCopper;
     public static final Item.ToolMaterial toolBronze;
@@ -359,6 +360,8 @@ public class Registry {
 
         firestarter = new ItemFireStarter();
         handstone = new ItemHandstone();
+
+        guide_book = new ItemGuideBook();
     }
 
     public void setup() {
@@ -522,6 +525,7 @@ public class Registry {
 
         register(firestarter, "firestarter");
         register(handstone, "handstone");
+        register(guide_book, "guide_book");
         register(bucket, "bucket");
         register(ceramic_bucket, "ceramic_bucket");
         register(ceramic_bucket_modded, "ceramic_bucket_modded");

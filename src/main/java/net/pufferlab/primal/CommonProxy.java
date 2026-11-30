@@ -214,6 +214,8 @@ public class CommonProxy implements IGuiHandler {
 
     public void playClientSound(TileEntity te) {}
 
+    public void playClientSound(EntityPlayer player, SoundTypePrimal sound) {}
+
     public boolean isDebugModeEnabled() {
         return false;
     }

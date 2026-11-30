@@ -172,7 +172,7 @@ public class GuiQuest extends GuiContainerPrimal {
                             Primal.proxy.packet.sendClaimedQuest(player.player, adv);
                         } else {
                             if(questOpened == null && color != veryLockedColor) {
-                                Primal.proxy.playSound(player.player, SoundTypePrimal.soundBookOpen);
+                                Primal.proxy.playClientSound(player.player, SoundTypePrimal.soundBookOpen);
                                 questOpened = adv;
                             }
                         }
@@ -214,7 +214,7 @@ public class GuiQuest extends GuiContainerPrimal {
             boolean hoveredBook = Mth.isInArea(selX, selY, bookWidthOffset + centerX, bookHeightOffset + centerY, bookWidth, bookHeight);
             if(!hoveredBook) {
                 if(justPressed) {
-                    Primal.proxy.playSound(player.player, SoundTypePrimal.soundBookClose);
+                    Primal.proxy.playClientSound(player.player, SoundTypePrimal.soundBookClose);
                     questOpened = null;
                     justPressed = false;
                 }

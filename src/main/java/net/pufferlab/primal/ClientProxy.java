@@ -337,7 +337,7 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void playSound(EntityPlayer player, SoundTypePrimal sound) {
+    public void playClientSound(EntityPlayer player, SoundTypePrimal sound) {
         getClientPlayer().playSound(sound.getPath(), sound.getVolume(), sound.getPitch());
     }
 }
