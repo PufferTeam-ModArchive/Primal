@@ -23,7 +23,7 @@ public class RenderText {
         this.guiScreen = gui;
     }
 
-    public static final MetaMap.Byte6<String, TextLine[]> stringLineMap = new MetaMap.Byte6<>();
+    public static final MetaMap.Short4<String, TextLine[]> stringLineMap = new MetaMap.Short4<>();
 
     public int drawLinedString(float scale, String text, int x, int y, int maxLineX, int maxLineY, int offsetLineX,
         int offsetLineY, int color, boolean shadow, VertexModifier modifier) {

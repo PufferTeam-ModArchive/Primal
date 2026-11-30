@@ -134,10 +134,6 @@ public class HashUtils {
     }
 
     // Block
-    public static int packShort(short a, short b) {
-        return ((a & 0xFFFF) << 16) | (b & 0xFFFF);
-    }
-
     public static int packShort(int a, int b) {
         return ((a & 0xFFFF) << 16) | (b & 0xFFFF);
     }
@@ -150,7 +146,11 @@ public class HashUtils {
         return packed & 0xFFFF;
     }
 
-    public static long packBytes(int a, int b, int c, int d, int e, int f, int g, int h) {
+    public static long packShort(int a, int b, int c, int d) {
+        return ((long) (a & 0xFFFF) << 48) | ((long) (b & 0xFFFF) << 32) | ((long) (c & 0xFFFF) << 16) | (d & 0xFFFFL);
+    }
+
+    public static long packByte(int a, int b, int c, int d, int e, int f, int g, int h) {
         return ((long) (a & 0xFF) << 56) | ((long) (b & 0xFF) << 48)
             | ((long) (c & 0xFF) << 40)
             | ((long) (d & 0xFF) << 32)
