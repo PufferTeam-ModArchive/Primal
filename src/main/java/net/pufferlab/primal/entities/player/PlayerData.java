@@ -169,10 +169,14 @@ public class PlayerData implements IExtendedEntityProperties {
         tag.setBoolean("temperatureDebug", this.temperatureDebug);
         tag.setBoolean("blockInfoDebug", this.blockInfoDebug);
         tag.setBoolean("recipeDebug", this.recipeDebug);
-        tag.setLong("pos1Coords", this.pos1Coords);
-        tag.setBoolean("pos1CoordsValid", this.pos1CoordsValid);
-        tag.setLong("pos2Coords", this.pos2Coords);
-        tag.setBoolean("pos2CoordsValid", this.pos2CoordsValid);
+
+        ByteBuf buf0 = IOUtils.getBuffer();
+        buf0.writeLong(this.pos1Coords);
+        buf0.writeBoolean(this.pos1CoordsValid);
+        buf0.writeLong(this.pos2Coords);
+        buf0.writeBoolean(this.pos2CoordsValid);
+        byte[] commandData = IOUtils.getBytes(buf0);
+        tag.setByteArray("commandData", commandData);
 
         ByteBuf buf = IOUtils.getBuffer();
         this.completedQuests.writeToBuffer(buf);
@@ -211,10 +215,13 @@ public class PlayerData implements IExtendedEntityProperties {
         this.temperatureDebug = tag.getBoolean("temperatureDebug");
         this.blockInfoDebug = tag.getBoolean("blockInfoDebug");
         this.recipeDebug = tag.getBoolean("recipeDebug");
-        this.pos1Coords = tag.getLong("pos1Coords");
-        this.pos1CoordsValid = tag.getBoolean("pos1CoordsValid");
-        this.pos2Coords = tag.getLong("pos2Coords");
-        this.pos2CoordsValid = tag.getBoolean("pos2CoordsValid");
+
+        byte[] commandData = tag.getByteArray("commandData");
+        ByteBuf buf0 = IOUtils.getBuffer(commandData);
+        this.pos1Coords = buf0.readLong();
+        this.pos1CoordsValid = buf0.readBoolean();
+        this.pos2Coords = buf0.readLong();
+        this.pos2CoordsValid = buf0.readBoolean();
 
         byte[] questData = tag.getByteArray("completedQuests");
         ByteBuf buf = IOUtils.getBuffer(questData);
