@@ -199,7 +199,7 @@ public class ScriptPrimitive implements IScript {
     }
 
     public void addCampfireRecipes() {
-        addCampfireRecipe(getModItem("lit_torch", 1), getModItem("unlit_torch", 1));
+        addCampfireLightingRecipe(getModItem("lit_torch", 1), getModItem("unlit_torch", 1));
         addCampfireRecipe(getItem("minecraft:bread:0:1"), getModItem("wheat_dough", 1));
         addCampfireRecipe(getModItem("oat_bread", 1), getModItem("oat_dough", 1));
         addCampfireRecipe(getModItem("barley_bread", 1), getModItem("barley_dough", 1));

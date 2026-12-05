@@ -97,11 +97,7 @@ public class TileEntityCrucible extends TileEntityFluidInventory implements IHea
     }
 
     public void removeFluidInventoryStack(FluidStack stack) {
-        for (int i = 0; i < fluidInventory.length; i++) {
-            if (Utils.equalsStack(stack, fluidInventory[i])) {
-                fluidInventory[i] = null;
-            }
-        }
+        Utils.removeStack(fluidInventory, stack);
     }
 
     @Override

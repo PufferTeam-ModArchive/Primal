@@ -5,7 +5,6 @@ import net.minecraft.client.particle.EntityDiggingFX;
 import net.minecraft.world.World;
 import net.pufferlab.primal.blocks.IPrimalBlock;
 import net.pufferlab.primal.utils.Mth;
-import net.pufferlab.primal.utils.Utils;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -40,22 +39,22 @@ public abstract class MixinEntityDiggingFX {
                 int x4 = x2;
                 int y4 = y2;
                 int z4 = z2;
-                if (Utils.roughlyEquals(x3, 0.1F, primal$range)) {
+                if (Mth.roughlyEquals(x3, 0.1F, primal$range)) {
                     x4--;
                 }
-                if (Utils.roughlyEquals(x3, 0.9F, primal$range)) {
+                if (Mth.roughlyEquals(x3, 0.9F, primal$range)) {
                     x4++;
                 }
-                if (Utils.roughlyEquals(y3, 0.1F)) {
+                if (Mth.roughlyEquals(y3, 0.1F, primal$range)) {
                     y4--;
                 }
-                if (Utils.roughlyEquals(y3, 0.9F, primal$range)) {
+                if (Mth.roughlyEquals(y3, 0.9F, primal$range)) {
                     y4++;
                 }
-                if (Utils.roughlyEquals(z3, 0.1F, primal$range)) {
+                if (Mth.roughlyEquals(z3, 0.1F, primal$range)) {
                     z4--;
                 }
-                if (Utils.roughlyEquals(z3, 0.9F, primal$range)) {
+                if (Mth.roughlyEquals(z3, 0.9F, primal$range)) {
                     z4++;
                 }
                 boolean b1 = false;

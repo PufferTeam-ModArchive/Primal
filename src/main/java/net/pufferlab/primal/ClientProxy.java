@@ -221,7 +221,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public int getClientMaxRenderDistanceSquared() {
-        return Mth.pow(getClientRenderDistance() * 16);
+        return Mth.pow2(getClientRenderDistance() * 16);
     }
 
     @Override

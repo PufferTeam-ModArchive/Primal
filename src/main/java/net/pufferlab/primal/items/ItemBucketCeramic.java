@@ -37,7 +37,7 @@ public class ItemBucketCeramic extends ItemBucketMeta implements IFluidContainer
     }
 
     public int getFluidMeta(FluidStack fluidStack) {
-        return Utils.getIndex(getFluidObjects(), fluidStack.getFluid());
+        return Utils.indexOf(getFluidObjects(), fluidStack.getFluid());
     }
 
     public int fill(ItemStack container, FluidStack resource, boolean doFill) {
@@ -45,7 +45,7 @@ public class ItemBucketCeramic extends ItemBucketMeta implements IFluidContainer
         Fluid fluid = getFluidObjects()[meta];
         if (fluid == null) {
             Fluid inputFluid = resource.getFluid();
-            int inputMeta = Utils.getIndex(getFluidObjects(), inputFluid);
+            int inputMeta = Utils.indexOf(getFluidObjects(), inputFluid);
             if (doFill) {
                 container.setItemDamage(inputMeta);
             }

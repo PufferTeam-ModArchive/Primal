@@ -22,19 +22,11 @@ public class Mth {
         return Math.max(min, Math.min(value, max));
     }
 
-    public static double sqrt(double sqrt) {
-        return Math.sqrt(sqrt);
-    }
-
-    public static double sqrt(int sqrt) {
-        return Math.sqrt(sqrt);
-    }
-
-    public static int pow(int value) {
+    public static int pow2(int value) {
         return (value * value);
     }
 
-    public static double pow(double value) {
+    public static double pow2(double value) {
         return (value * value);
     }
 
@@ -111,5 +103,38 @@ public class Mth {
             return Integer.MAX_VALUE;
         }
         return (int) value;
+    }
+
+    public static int parseInt(String number) {
+        try {
+            return Integer.parseInt(number);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    public static boolean isInRange(int number, int range, int number2) {
+        int max = Math.abs(number) + range;
+        int min = Math.abs(number) - range;
+        if (number2 <= max && number2 >= min) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean roughlyEquals(float number, float number2) {
+        return roughlyEquals(number, number2, 0.0001D);
+    }
+
+    public static boolean roughlyEquals(double number, double number2) {
+        return roughlyEquals(number, number2, 0.0001D);
+    }
+
+    public static boolean roughlyEquals(float a, float b, float range) {
+        return Math.abs(a - b) <= range;
+    }
+
+    public static boolean roughlyEquals(double a, double b, double range) {
+        return Math.abs(a - b) <= range;
     }
 }

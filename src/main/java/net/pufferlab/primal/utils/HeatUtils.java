@@ -99,7 +99,7 @@ public class HeatUtils {
 
             @Override
             public MetalType getMetal(ItemStack stack) {
-                int index = Utils.getIndex(metas, stack.getItemDamage());
+                int index = Utils.indexOf(metas, stack.getItemDamage());
                 if (index < 0) return null;
                 return metalTypes[index];
             }

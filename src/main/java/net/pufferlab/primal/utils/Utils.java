@@ -17,39 +17,6 @@ public final class Utils {
         return GlobalTickingData.getTickTime() + inTime;
     }
 
-    public static int parseInt(String number) {
-        try {
-            return Integer.parseInt(number);
-        } catch (Exception e) {
-            return 0;
-        }
-    }
-
-    public static boolean isInRange(int number, int range, int number2) {
-        int max = Math.abs(number) + range;
-        int min = Math.abs(number) - range;
-        if (number2 <= max && number2 >= min) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean roughlyEquals(float number, float number2) {
-        return roughlyEquals(number, number2, 0.0001D);
-    }
-
-    public static boolean roughlyEquals(double number, double number2) {
-        return roughlyEquals(number, number2, 0.0001D);
-    }
-
-    public static boolean roughlyEquals(float a, float b, float range) {
-        return Math.abs(a - b) <= range;
-    }
-
-    public static boolean roughlyEquals(double a, double b, double range) {
-        return Math.abs(a - b) <= range;
-    }
-
     public static Random getSeededRandom(Random random, int x, int y, int z) {
         long seed = x * 3129871L ^ z * 116129781L ^ (long) y * 42317861L;
         random.setSeed(seed);
@@ -133,7 +100,7 @@ public final class Utils {
     }
 
     public static boolean contains(Block[] array, Block targetString) {
-        if (targetString == null) {
+        if (targetString == null || array == null) {
             return false;
         }
         for (Block element : array) {
@@ -257,7 +224,7 @@ public final class Utils {
         return getBlockKey(Block.getIdFromBlock(block), metadata);
     }
 
-    public static int getIndex(String[] array, String name) {
+    public static int indexOf(String[] array, String name) {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == null) continue;
             if (array[i].equals(name)) {
@@ -267,7 +234,7 @@ public final class Utils {
         return -1;
     }
 
-    public static int getIndex(Block[] array, Block name) {
+    public static int indexOf(Block[] array, Block name) {
         if (array == null || name == null) return -1;
         for (int i = 0; i < array.length; i++) {
             if (array[i] == null) continue;
@@ -278,7 +245,7 @@ public final class Utils {
         return -1;
     }
 
-    public static int getIndex(int[] array, int name) {
+    public static int indexOf(int[] array, int name) {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == name) {
                 return i;
@@ -287,7 +254,7 @@ public final class Utils {
         return -1;
     }
 
-    public static int getIndex(Fluid[] array, Fluid item) {
+    public static int indexOf(Fluid[] array, Fluid item) {
         for (int i = 0; i < array.length; i++) {
             if (array[i] == null) continue;
             if (array[i].equals(item)) {
@@ -340,6 +307,14 @@ public final class Utils {
         Arrays.fill(array, null);
     }
 
+    public static <T> void remove(T[] array, T remove) {
+        for (int i = 0; i < array.length; i++) {
+            if (remove.equals(array[i])) {
+                array[i] = null;
+            }
+        }
+    }
+
     public static ItemStack[] appendStack(ItemStack[] array, ItemStack stack) {
         for (int i = 0; i < array.length; i++) {
             ItemStack stack2 = array[i];
@@ -360,6 +335,14 @@ public final class Utils {
             }
         }
         return Utils.append(array, stack.copy());
+    }
+
+    public static void removeStack(FluidStack[] array, FluidStack remove) {
+        for (int i = 0; i < array.length; i++) {
+            if (Utils.equalsStack(array[i], remove)) {
+                array[i] = null;
+            }
+        }
     }
 
     public static byte[] append(byte[] array, byte element) {

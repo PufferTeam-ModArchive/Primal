@@ -66,7 +66,7 @@ public class CollideUtils {
     }
 
     public static void putLine(List<Line> lines, Vector3f a, Vector3f b) {
-        lines.add(new Line(new Vector3f(a), new Vector3f(b)));
+        lines.add(new Line(a, b));
     }
 
     public static void cleanLines(List<Line> lines) {
@@ -101,12 +101,7 @@ public class CollideUtils {
     }
 
     public static Vector3f[] getCorners(Vector3f minVec, Vector3f maxVec) {
-        return getVector3fs(minVec, maxVec);
-    }
-
-    public static Vector3f[] getVector3fs(Vector3f minVec, Vector3f maxVec) {
         return new Vector3f[] {
-
             // Bottom
             new Vector3f(minVec.x, minVec.y, minVec.z), // 0
             new Vector3f(maxVec.x, minVec.y, minVec.z), // 1

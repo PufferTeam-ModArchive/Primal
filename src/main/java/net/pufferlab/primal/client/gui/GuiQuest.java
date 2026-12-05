@@ -123,7 +123,7 @@ public class GuiQuest extends GuiContainerPrimal {
                     int dx = adv2.x - adv.x;
                     int dy = adv2.y - adv.y;
 
-                    double realLength = Mth.sqrt(Mth.pow((dx)) + Mth.pow((dy)));
+                    double realLength = Math.sqrt(Mth.pow2((dx)) + Mth.pow2((dy)));
                     double length = Mth.floor(realLength);
                     double diff = realLength - length;
                     double angle = Math.atan2(dy, dx) - Math.PI / 2;

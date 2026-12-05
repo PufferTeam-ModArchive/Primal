@@ -157,7 +157,7 @@ public class ItemPrimalRenderer implements IItemRenderer {
                 }
                 int index = 0;
                 if (meta != null) {
-                    index = Utils.getIndex(meta, item.getItemDamage());
+                    index = Utils.indexOf(meta, item.getItemDamage());
                 }
                 if (handleTemperatureRendering()) {
                     IHeatableItem impl = getHeatableInterface();

@@ -901,7 +901,7 @@ public class Registry {
     public void register(Fluid fluid, String name) {
         FluidContainerRegistry.registerFluidContainer(
             new FluidStack(fluid, FluidContainerRegistry.BUCKET_VOLUME),
-            new ItemStack(bucket, 1, Utils.getIndex(Constants.fluids, name)),
+            new ItemStack(bucket, 1, Utils.indexOf(Constants.fluids, name)),
             new ItemStack(Items.bucket));
     }
 

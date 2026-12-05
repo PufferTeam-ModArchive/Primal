@@ -57,6 +57,12 @@ public interface IScript {
         }
     }
 
+    default void addCampfireLightingRecipe(ItemStack output, ItemStack input) {
+        if (output != null && input != null) {
+            CampfireRecipe.addSpecialRecipe(output, input);
+        }
+    }
+
     default void addCampfireRecipe(ItemStack output, ItemStack input) {
         if (output != null && input != null) {
             CampfireRecipe.addRecipe(output, input);

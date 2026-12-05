@@ -5,7 +5,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFlintAndSteel;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -16,6 +15,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.pufferlab.primal.*;
 import net.pufferlab.primal.entities.player.PlayerData;
 import net.pufferlab.primal.items.IHeatableItem;
+import net.pufferlab.primal.recipes.CampfireRecipe;
 import net.pufferlab.primal.tileentities.IHeatable;
 import net.pufferlab.primal.utils.*;
 import net.pufferlab.primal.world.GlobalTickingData;
@@ -99,16 +99,14 @@ public class HeatHandler implements IEventHandler {
         }
     }
 
-    public static final Item unlit_torch = Item.getItemFromBlock(Registry.unlit_torch);
-    public static final ItemStack lit_torch = new ItemStack(Registry.lit_torch, 1, 0);
-
     @SubscribeEvent
     public void playerInteractEventHandler(PlayerInteractEvent event) {
         if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK && event.useBlock != Event.Result.DENY) return;
         ItemStack heldItem = event.entityPlayer.getHeldItem();
         if (heldItem == null) return;
         if (heldItem.getItem() == null) return;
-        if (heldItem.getItem() == unlit_torch && !event.entityPlayer.isSneaking()) {
+        ItemStack output = CampfireRecipe.getSpecialOutput(heldItem);
+        if (output != null && !event.entityPlayer.isSneaking()) {
             if (event.world.isRemote) {
                 event.useItem = Event.Result.DENY;
             }
@@ -116,14 +114,13 @@ public class HeatHandler implements IEventHandler {
             if (te instanceof IHeatable heat) {
                 if (heat.isFired() && heat.canBeFired()) {
                     event.entityPlayer.getHeldItem().stackSize--;
-                    event.entityPlayer.inventory.addItemStackToInventory(lit_torch.copy());
+                    event.entityPlayer.inventory.addItemStackToInventory(output.copy());
                     event.useBlock = Event.Result.DENY;
                     event.entityPlayer.inventoryContainer.detectAndSendChanges();
                 }
             }
         }
-        if (heldItem.getItem() instanceof ItemFlintAndSteel
-            || heldItem.getItem() == Item.getItemFromBlock(Registry.lit_torch)) {
+        if (ItemUtils.isLighter(heldItem)) {
             TileEntity te = event.world.getTileEntity(event.x, event.y, event.z);
             if (te instanceof IHeatable tef) {
                 if (tef.canBeFired()) {

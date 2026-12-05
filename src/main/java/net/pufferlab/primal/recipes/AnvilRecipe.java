@@ -5,6 +5,7 @@ import java.util.*;
 import net.minecraft.item.ItemStack;
 import net.pufferlab.primal.Config;
 import net.pufferlab.primal.utils.ItemUtils;
+import net.pufferlab.primal.utils.Mth;
 import net.pufferlab.primal.utils.Utils;
 
 public class AnvilRecipe extends Recipe<AnvilRecipe> {
@@ -154,7 +155,7 @@ public class AnvilRecipe extends Recipe<AnvilRecipe> {
     }
 
     public boolean equals(ItemStack input, int workLine, AnvilAction... actions) {
-        return Utils.isInRange(this.recipeLine, Config.anvilLineRange.getInt(), workLine) && equals(input, actions);
+        return Mth.isInRange(this.recipeLine, Config.anvilLineRange.getInt(), workLine) && equals(input, actions);
     }
 
     public boolean equals(ItemStack input, AnvilAction... actions) {

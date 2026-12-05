@@ -20,6 +20,7 @@ import net.pufferlab.primal.items.ItemFireStarter;
 import net.pufferlab.primal.items.ItemHammerPrimitive;
 import net.pufferlab.primal.items.ItemHandstone;
 import net.pufferlab.primal.items.ItemKnifePrimitive;
+import net.pufferlab.primal.recipes.CampfireRecipe;
 
 import cpw.mods.fml.common.registry.GameData;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -94,12 +95,12 @@ public class ItemUtils {
         String item = array[1];
         int meta = 0;
         if (array.length > 2) {
-            meta = array[2].equals("*") ? Constants.wildcard : Utils.parseInt(array[2]);
+            meta = array[2].equals("*") ? Constants.wildcard : Mth.parseInt(array[2]);
         }
 
         int number = 1;
         if (array.length > 3) {
-            number = array[3].equals("*") ? 1 : Utils.parseInt(array[3]);
+            number = array[3].equals("*") ? 1 : Mth.parseInt(array[3]);
         }
 
         return getItem(mod, item, meta, number);
@@ -164,7 +165,7 @@ public class ItemUtils {
 
     public static ItemStack getModItem(String type, String name, int number) {
         boolean hasColor = Utils.contains(Constants.colorTypes, name);
-        int color = Utils.getIndex(Constants.colorTypes, name);
+        int color = Utils.indexOf(Constants.colorTypes, name);
         if (type.equals("carpet") || type.equals("wool")) {
             if (hasColor) {
                 return getItem("minecraft", type, color, number);
@@ -369,20 +370,20 @@ public class ItemUtils {
     public static boolean canBeLit(ItemStack itemStack) {
         if (itemStack == null) return false;
         if (itemStack.getItem() == null) return false;
-        if (itemStack.getItem() == Item.getItemFromBlock(Registry.unlit_torch)
-            || itemStack.getItem() == Item.getItemFromBlock(Registry.lit_torch)) return true;
+        ItemStack lit = CampfireRecipe.getSpecialOutput(itemStack);
+        if (lit != null) return true;
         return false;
     }
 
-    public static Map<String, String> metalTypes = new HashMap<>();
+    public static MetaMap.Short1<Item, String> metalTypes = new MetaMap.Short1<>();
 
     public static String getMetalType(ItemStack item) {
         if (item == null) return null;
         Item itemObj = item.getItem();
         int itemMeta = item.getItemDamage();
-        String key = Utils.getItemKey(itemObj, itemMeta);
-        if (metalTypes.containsKey(key)) {
-            return metalTypes.get(key);
+        String value = metalTypes.get(itemObj, itemMeta);
+        if (value != null) {
+            return value;
         }
         int[] oreIDS = OreDictionary.getOreIDs(item);
         for (int oreID : oreIDS) {
@@ -391,7 +392,7 @@ public class ItemUtils {
                 String[] names = name.split("ingot");
                 if (names.length > 1) {
                     String metalName = names[1].toLowerCase();
-                    metalTypes.put(key, metalName);
+                    metalTypes.put(itemObj, itemMeta, metalName);
                     return metalName;
                 }
             }
