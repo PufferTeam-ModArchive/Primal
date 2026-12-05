@@ -65,14 +65,4 @@ public class StructureBlockList {
             blockMap.put(structureBlock.block, structureBlock.metadata, structureBlock.tag, structureBlock);
         }
     }
-
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder();
-        for (StructureBlock block : values()) {
-            builder.append(block.toString());
-            builder.append("|");
-        }
-        return builder.toString();
-    }
 }
