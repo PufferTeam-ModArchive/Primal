@@ -31,27 +31,37 @@ public class ScriptOreProcessing implements IScript {
         addOreDict("mediumOre", getItem(Primal.MODID, "ore", wildcard, 1));
         addOreDict("smallOre", getItem(Primal.MODID, "small_ore", wildcard, 1));
 
-        addOreDict("axeCopper", getModItem("copper_axe", 1));
-        addOreDict("pickaxeCopper", getModItem("copper_pickaxe", 1));
-        addOreDict("shovelCopper", getModItem("copper_shovel", 1));
-        addOreDict("swordCopper", getModItem("copper_sword", 1));
-        addOreDict("knifeCopper", getModItem("copper_knife", 1));
-        addOreDict("hoeCopper", getModItem("copper_hoe", 1));
-        addOreDict("hammerCopper", getModItem("copper_hammer", 1));
-        addOreDict("axeBronze", getModItem("bronze_axe", 1));
-        addOreDict("pickaxeBronze", getModItem("bronze_pickaxe", 1));
-        addOreDict("shovelBronze", getModItem("bronze_shovel", 1));
-        addOreDict("swordBronze", getModItem("bronze_sword", 1));
-        addOreDict("knifeBronze", getModItem("bronze_knife", 1));
-        addOreDict("hoeBronze", getModItem("bronze_hoe", 1));
-        addOreDict("hammerBronze", getModItem("bronze_hammer", 1));
-        addOreDict("axeIron", getItem("minecraft", "iron_axe", 0, 1));
-        addOreDict("pickaxeIron", getItem("minecraft", "iron_pickaxe", 0, 1));
-        addOreDict("shovelIron", getItem("minecraft", "iron_shovel", 0, 1));
-        addOreDict("swordIron", getItem("minecraft", "iron_sword", 0, 1));
-        addOreDict("hoeIron", getItem("minecraft", "iron_hoe", 0, 1));
-        addOreDict("knifeIron", getModItem("iron_knife", 1));
-        addOreDict("hammerIron", getModItem("iron_hammer", 1));
+        addToolOreDict("axe", "copper", getModItem("copper_axe", 1));
+        addToolOreDict("pickaxe", "copper", getModItem("copper_pickaxe", 1));
+        addToolOreDict("shovel", "copper", getModItem("copper_shovel", 1));
+        addToolOreDict("sword", "copper", getModItem("copper_sword", 1));
+        addToolOreDict("knife", "copper", getModItem("copper_knife", 1));
+        addToolOreDict("hoe", "copper", getModItem("copper_hoe", 1));
+        addToolOreDict("hammer", "copper", getModItem("copper_hammer", 1));
+        addToolOreDict("chisel", "copper", getModItem("copper_chisel", 1));
+
+        addToolOreDict("axe", "bronze", getModItem("bronze_axe", 1));
+        addToolOreDict("pickaxe", "bronze", getModItem("bronze_pickaxe", 1));
+        addToolOreDict("shovel", "bronze", getModItem("bronze_shovel", 1));
+        addToolOreDict("sword", "bronze", getModItem("bronze_sword", 1));
+        addToolOreDict("knife", "bronze", getModItem("bronze_knife", 1));
+        addToolOreDict("hoe", "bronze", getModItem("bronze_hoe", 1));
+        addToolOreDict("hammer", "bronze", getModItem("bronze_hammer", 1));
+        addToolOreDict("chisel", "bronze", getModItem("bronze_chisel", 1));
+
+        addToolOreDict("axe", "iron", getItem("minecraft", "iron_axe", 0, 1));
+        addToolOreDict("pickaxe", "iron", getItem("minecraft", "iron_pickaxe", 0, 1));
+        addToolOreDict("shovel", "iron", getItem("minecraft", "iron_shovel", 0, 1));
+        addToolOreDict("sword", "iron", getItem("minecraft", "iron_sword", 0, 1));
+        addToolOreDict("hoe", "iron", getItem("minecraft", "iron_hoe", 0, 1));
+        addToolOreDict("knife", "iron", getModItem("iron_knife", 1));
+        addToolOreDict("hammer", "iron", getModItem("iron_hammer", 1));
+        addToolOreDict("chisel", "iron", getModItem("iron_chisel", 1));
+    }
+
+    public void addToolOreDict(String tool, String metal, ItemStack item) {
+        addOreDict(getOreDictionaryName("tool", tool), new ItemStack(item.getItem(), item.stackSize, wildcard));
+        addOreDict(getOreDictionaryName(tool, metal), item);
     }
 
     public void addCraftingRecipes() {
@@ -145,6 +155,14 @@ public class ScriptOreProcessing implements IScript {
                 getOreDictItem(getOreDictionaryName("hammer_head", name)),
                 'S',
                 "stickWood");
+            addShapedRecipe(
+                getOreDictItem(getOreDictionaryName("chisel", name)),
+                "I",
+                "S",
+                'I',
+                getOreDictItem(getOreDictionaryName("chisel_head", name)),
+                'S',
+                "stickWood");
         }
     }
 
@@ -214,6 +232,15 @@ public class ScriptOreProcessing implements IScript {
                 AnvilOrder.notLast,
                 AnvilAction.hitMedium,
                 AnvilOrder.notLast);
+            addAnvilRecipe(
+                getOreDictItem(getOreDictionaryName("chisel_head", name)),
+                getOreDictionaryName("ingot", name),
+                AnvilAction.punch,
+                AnvilOrder.last,
+                AnvilAction.shrink,
+                AnvilOrder.notLast,
+                AnvilAction.hitMedium,
+                AnvilOrder.notLast);
         }
     }
 
@@ -240,6 +267,7 @@ public class ScriptOreProcessing implements IScript {
             addMeltingRecipe(type.ingotFluid, getOreDictionaryName("knife_blade", name));
             addMeltingRecipe(type.doubleToolFluid, getOreDictionaryName("hoe_head", name));
             addMeltingRecipe(type.ingotFluid, getOreDictionaryName("hammer_head", name));
+            addMeltingRecipe(type.ingotFluid, getOreDictionaryName("chisel_head", name));
         }
     }
 
@@ -257,6 +285,7 @@ public class ScriptOreProcessing implements IScript {
         ItemStack knifeMold = getModItem("knife_mold", 1);
         ItemStack hoeMold = getModItem("hoe_mold", 1);
         ItemStack hammerMold = getModItem("hammer_mold", 1);
+        ItemStack chiselMold = getModItem("chisel_mold", 1);
         for (MetalType type : Constants.toolMetalTypes) {
             String name = type.name;
             if (!Config.metalHighTierCasting.getBoolean()) {
@@ -275,6 +304,7 @@ public class ScriptOreProcessing implements IScript {
             addCastingRecipe(knifeMold, getOreDictItem(getOreDictionaryName("knife_blade", name)), type.ingotFluid);
             addCastingRecipe(hoeMold, getOreDictItem(getOreDictionaryName("hoe_head", name)), type.doubleToolFluid);
             addCastingRecipe(hammerMold, getOreDictItem(getOreDictionaryName("hammer_head", name)), type.ingotFluid);
+            addCastingRecipe(chiselMold, getOreDictItem(getOreDictionaryName("chisel_head", name)), type.ingotFluid);
         }
     }
 

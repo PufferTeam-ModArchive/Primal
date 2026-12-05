@@ -6,6 +6,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -16,6 +17,7 @@ import net.pufferlab.primal.blocks.BlockMetaDirt;
 import net.pufferlab.primal.blocks.BlockMetaGrass;
 import net.pufferlab.primal.entities.player.PlayerData;
 import net.pufferlab.primal.network.NetworkTree;
+import net.pufferlab.primal.recipes.RecipesHelper;
 import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.ItemUtils;
 import net.pufferlab.primal.utils.WoodType;
@@ -180,6 +182,13 @@ public class ToolHandler implements IEventHandler {
     }
 
     @SubscribeEvent
+    public void handleCrafting(cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent event) {
+        if (event.craftMatrix instanceof InventoryCrafting matrix) {
+            RecipesHelper.useToolDurability(matrix, event.crafting, event.player.getRNG());
+        }
+    }
+
+    @SubscribeEvent
     public void harvestDropsEvent(BlockEvent.HarvestDropsEvent event) {
 
         if (event.block instanceof BlockLeavesBase) {
@@ -231,5 +240,10 @@ public class ToolHandler implements IEventHandler {
             }
         }
 
+    }
+
+    @Override
+    public boolean isFMLEvent() {
+        return true;
     }
 }

@@ -138,6 +138,7 @@ public class Registry {
     public static final Item knife_blade;
     public static final Item hoe_head;
     public static final Item hammer_head;
+    public static final Item chisel_head;
     public static final Item flint_axe;
     public static final Item flint_pickaxe;
     public static final Item flint_shovel;
@@ -150,6 +151,7 @@ public class Registry {
     public static final Item bronze_knife;
     public static final Item bronze_hoe;
     public static final Item bronze_hammer;
+    public static final Item bronze_chisel;
     public static final Item bronze_helmet;
     public static final Item bronze_chestplate;
     public static final Item bronze_leggings;
@@ -161,12 +163,14 @@ public class Registry {
     public static final Item copper_knife;
     public static final Item copper_hoe;
     public static final Item copper_hammer;
+    public static final Item copper_chisel;
     public static final Item copper_helmet;
     public static final Item copper_chestplate;
     public static final Item copper_leggings;
     public static final Item copper_boots;
     public static final Item iron_knife;
     public static final Item iron_hammer;
+    public static final Item iron_chisel;
     public static final Item straw_hat;
     public static final Item straw_shirt;
     public static final Item straw_coat;
@@ -323,6 +327,7 @@ public class Registry {
         knife_blade = new ItemMetal(Constants.toolMetalTypes, "knife_blade");
         hoe_head = new ItemMetal(Constants.toolMetalTypes, "hoe_head");
         hammer_head = new ItemMetal(Constants.toolMetalTypes, "hammer_head");
+        chisel_head = new ItemMetal(Constants.toolMetalTypes, "chisel_head");
 
         copper_axe = new ItemAxeMetal(Constants.copper);
         copper_pickaxe = new ItemPickaxeMetal(Constants.copper);
@@ -331,6 +336,7 @@ public class Registry {
         copper_knife = new ItemKnifeMetal(Constants.copper);
         copper_hoe = new ItemHoeMetal(Constants.copper);
         copper_hammer = new ItemHammerMetal(Constants.copper);
+        copper_chisel = new ItemChiselMetal(Constants.copper);
 
         bronze_axe = new ItemAxeMetal(Constants.bronze);
         bronze_pickaxe = new ItemPickaxeMetal(Constants.bronze);
@@ -339,9 +345,11 @@ public class Registry {
         bronze_knife = new ItemKnifeMetal(Constants.bronze);
         bronze_hoe = new ItemHoeMetal(Constants.bronze);
         bronze_hammer = new ItemHammerMetal(Constants.bronze);
+        bronze_chisel = new ItemChiselMetal(Constants.bronze);
 
         iron_knife = new ItemKnifeMetal(Constants.iron);
         iron_hammer = new ItemHammerMetal(Constants.iron);
+        iron_chisel = new ItemChiselMetal(Constants.iron);
 
         copper_helmet = new ItemArmorCopper(Constants.copper, Constants.helmet);
         copper_chestplate = new ItemArmorCopper(Constants.copper, Constants.chestplate);
@@ -488,6 +496,7 @@ public class Registry {
         register(knife_blade, "knife_blade");
         register(hoe_head, "hoe_head");
         register(hammer_head, "hammer_head");
+        register(chisel_head, "chisel_head");
 
         register(copper_axe, "copper_axe");
         register(copper_pickaxe, "copper_pickaxe");
@@ -496,6 +505,7 @@ public class Registry {
         register(copper_knife, "copper_knife");
         register(copper_hoe, "copper_hoe");
         register(copper_hammer, "copper_hammer");
+        register(copper_chisel, "copper_chisel");
 
         register(bronze_axe, "bronze_axe");
         register(bronze_pickaxe, "bronze_pickaxe");
@@ -504,9 +514,11 @@ public class Registry {
         register(bronze_knife, "bronze_knife");
         register(bronze_hoe, "bronze_hoe");
         register(bronze_hammer, "bronze_hammer");
+        register(bronze_chisel, "bronze_chisel");
 
         register(iron_knife, "iron_knife");
         register(iron_hammer, "iron_hammer");
+        register(iron_chisel, "iron_chisel");
 
         register(copper_helmet, "copper_helmet");
         register(copper_chestplate, "copper_chestplate");

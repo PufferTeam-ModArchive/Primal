@@ -55,6 +55,17 @@ public class ScriptWorld implements IScript {
                 String name = type.name;
                 addShapedRecipe(getModItem(name + "_cobble", 1), "PP", "PP", 'P', getModItem(name + "_rock", 1));
                 addShapedRecipe(getModItem(name + "_rock", 4), "P", 'P', getModItem(name + "_cobble", 1));
+                addShapelessToolRecipe(getModItem(name + "_brick", 1), "toolChisel", getModItem(name + "_rock", 1));
+                addShapelessToolRecipe(getModItem(name + "_smooth", 1), "toolChisel", getModItem(name + "_raw", 1));
+                addShapelessToolRecipe(
+                    getModItem(name + "_small_bricks", 1),
+                    "toolChisel",
+                    getModItem(name + "_bricks", 1));
+                addShapelessToolRecipe(
+                    getModItem(name + "_bricks", 1),
+                    "toolChisel",
+                    getModItem(name + "_small_bricks", 1));
+                addShapedRecipe(getModItem(name + "_bricks", 4), "II", "II", 'I', getModItem(name + "_brick", 4));
             }
             for (int i = 0; i < CutUtils.getItemList().length; i++) {
                 ItemStack stack = CutUtils.getItemList()[i];

@@ -2,6 +2,7 @@ package net.pufferlab.primal.recipes;
 
 import java.util.*;
 
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.*;
 import net.minecraftforge.oredict.ShapedOreRecipe;
@@ -15,7 +16,8 @@ public class RecipesHelper {
 
     public static final List<ItemStack> remove = new ArrayList<>();
     public static final List<ItemStack> removeSmelting = new ArrayList<>();
-    public static final List<InventoryCraftingHolder> inventories = new ArrayList<>();
+    public static final List<InventoryCraftingHolder> removeInventory = new ArrayList<>();
+    public static final List<IRecipe> toolRecipe = new ArrayList<>();
 
     public static void removeRecipe(ItemStack input) {
         remove.add(input);
@@ -53,6 +55,40 @@ public class RecipesHelper {
         GameRegistry.addRecipe(new ShapelessOreRecipe(output, recipe));
     }
 
+    public static void addShapedToolRecipe(ItemStack output, Object... recipe) {
+        ShapedOreRecipe recipeOre = new ShapedOreRecipe(output, recipe);
+        toolRecipe.add(recipeOre);
+        GameRegistry.addRecipe(recipeOre);
+    }
+
+    public static void addShapelessToolRecipe(ItemStack output, Object... recipe) {
+        ShapelessOreRecipe recipeOre = new ShapelessOreRecipe(output, recipe);
+        toolRecipe.add(recipeOre);
+        GameRegistry.addRecipe(recipeOre);
+    }
+
+    public static void useToolDurability(InventoryCrafting inventoryCraftingHolder, ItemStack output, Random random) {
+        for (IRecipe r : toolRecipe) {
+            if (Utils.equalsStack(r.getRecipeOutput(), output) && r.matches(inventoryCraftingHolder, null)) {
+                for (int i = 0; i < inventoryCraftingHolder.getSizeInventory(); i++) {
+                    ItemStack item = inventoryCraftingHolder.getStackInSlot(i);
+                    if (item != null && item.getItem() != null
+                        && item.getItem()
+                            .isDamageable()
+                        && item.isItemStackDamageable()) {
+                        ItemStack modifiedAxe = item.copy();
+                        if (random.nextInt(2) == 0) {
+                            modifiedAxe.setItemDamage(modifiedAxe.getItemDamage() + 1);
+                        }
+                        modifiedAxe.stackSize += modifiedAxe.stackSize;
+
+                        inventoryCraftingHolder.setInventorySlotContents(i, modifiedAxe);
+                    }
+                }
+            }
+        }
+    }
+
     public static void removeSmeltingRecipe(ItemStack output) {
         removeSmelting.add(output);
     }
@@ -78,22 +114,17 @@ public class RecipesHelper {
 
     public static void removeShapedRecipe(ItemStack output, Object... recipe) {
         ShapedOreRecipe recipeOre = new ShapedOreRecipe(output, recipe);
-        Object[] objects = recipeOre.getInput();
-        ItemStack[] stacks = new ItemStack[objects.length];
-        for (int i = 0; i < objects.length; i++) {
-            if (objects[i] instanceof ItemStack) {
-                stacks[i] = (ItemStack) objects[i];
-            } else if (objects[i] instanceof List<?>list) {
-                if (list.isEmpty()) continue;
-                stacks[i] = (ItemStack) list.get(0);
-            }
-        }
-        inventories.add(new InventoryCraftingHolder(output, stacks));
+        removeInventory.add(getCraftingHolder(recipeOre));
     }
 
     public static void removeShapelessRecipe(ItemStack output, Object... recipe) {
         ShapelessOreRecipe recipeOre = new ShapelessOreRecipe(output, recipe);
+        removeInventory.add(getCraftingHolder(recipeOre));
+    }
+
+    public static InventoryCraftingHolder getCraftingHolder(ShapelessOreRecipe recipeOre) {
         List<Object> objects = recipeOre.getInput();
+        ItemStack output = recipeOre.getRecipeOutput();
         ItemStack[] stacks = new ItemStack[objects.size()];
         for (int i = 0; i < objects.size(); i++) {
             if (objects.get(i) instanceof ItemStack) {
@@ -103,7 +134,22 @@ public class RecipesHelper {
                 stacks[i] = (ItemStack) list.get(0);
             }
         }
-        inventories.add(new InventoryCraftingHolder(output, stacks));
+        return new InventoryCraftingHolder(output, stacks);
+    }
+
+    public static InventoryCraftingHolder getCraftingHolder(ShapedOreRecipe recipeOre) {
+        Object[] objects = recipeOre.getInput();
+        ItemStack output = recipeOre.getRecipeOutput();
+        ItemStack[] stacks = new ItemStack[objects.length];
+        for (int i = 0; i < objects.length; i++) {
+            if (objects[i] instanceof ItemStack) {
+                stacks[i] = (ItemStack) objects[i];
+            } else if (objects[i] instanceof List<?>list) {
+                if (list.isEmpty()) continue;
+                stacks[i] = (ItemStack) list.get(0);
+            }
+        }
+        return new InventoryCraftingHolder(output, stacks);
     }
 
     public static void removeSpecialRecipes() {
@@ -112,7 +158,7 @@ public class RecipesHelper {
 
         recipes.removeIf(r -> {
             try {
-                for (InventoryCraftingHolder inventoryCraftingHolder : inventories) {
+                for (InventoryCraftingHolder inventoryCraftingHolder : removeInventory) {
                     if (Utils.equalsStack(r.getRecipeOutput(), inventoryCraftingHolder.output)
                         && r.matches(inventoryCraftingHolder, null)) {
                         return true;

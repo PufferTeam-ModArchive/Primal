@@ -271,7 +271,7 @@ public class PlayerData implements IExtendedEntityProperties {
     public void updateLists() {
         this.questsToUnlock.clear();
         for (QuestType quest : QuestType.values()) {
-            if (quest.canBeUnlocked(this)) {
+            if (quest.canBeUnlockedUncached(this)) {
                 this.questsToUnlock.add(quest);
             }
         }

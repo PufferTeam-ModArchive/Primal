@@ -114,11 +114,15 @@ public class QuestType {
 
     public boolean canBeUnlocked(EntityPlayer player) {
         PlayerData data = PlayerData.get(player);
-        return data.getQuestsToUnlock()
-            .contains(this);
+        return canBeUnlocked(data);
     }
 
     public boolean canBeUnlocked(PlayerData data) {
+        List<QuestType> questData = data.getQuestsToUnlock();
+        return questData.contains(this);
+    }
+
+    public boolean canBeUnlockedUncached(PlayerData data) {
         if (this.isClaimed(data) || this.isUnlocked(data)) return false;
 
         List<QuestType> dependencies = getDependencies();

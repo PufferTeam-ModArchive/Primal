@@ -111,6 +111,18 @@ public interface IScript {
         }
     }
 
+    default void addShapelessToolRecipe(ItemStack output, Object... recipe) {
+        if (output != null) {
+            RecipesHelper.addShapelessToolRecipe(output, recipe);
+        }
+    }
+
+    default void addShapedToolRecipe(ItemStack output, Object... recipe) {
+        if (output != null) {
+            RecipesHelper.addShapedToolRecipe(output, recipe);
+        }
+    }
+
     default void addPitKilnRecipe(ItemStack output, ItemStack input) {
         if (output != null && input != null) {
             PitKilnRecipe.addRecipe(output, input);
