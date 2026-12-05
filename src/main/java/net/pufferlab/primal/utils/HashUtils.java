@@ -146,6 +146,10 @@ public class HashUtils {
         return packed & 0xFFFF;
     }
 
+    public static long packShort(int b, int c, int d) {
+        return ((long) (b & 0xFFFF) << 32) | ((long) (c & 0xFFFF) << 16) | (d & 0xFFFFL);
+    }
+
     public static long packShort(int a, int b, int c, int d) {
         return ((long) (a & 0xFFFF) << 48) | ((long) (b & 0xFFFF) << 32) | ((long) (c & 0xFFFF) << 16) | (d & 0xFFFFL);
     }
@@ -158,6 +162,20 @@ public class HashUtils {
             | ((long) (f & 0xFF) << 16)
             | ((long) (g & 0xFF) << 8)
             | (long) (h & 0xFF);
+    }
+
+    public static int packBool(boolean[] values) {
+        int packed = 0;
+        for (int i = 0; i < values.length; i++) {
+            packed = packBool(packed, i, values[i]);
+        }
+        return packed;
+    }
+
+    public static void unpackBool(int packed, boolean[] values) {
+        for (int i = 0; i < values.length; i++) {
+            values[i] = unpackBool(packed, i);
+        }
     }
 
     // Boolean

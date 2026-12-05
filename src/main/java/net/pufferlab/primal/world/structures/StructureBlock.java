@@ -63,9 +63,4 @@ public class StructureBlock {
         this.coords = nbt.getByteArray("coords");
     }
 
-    @Override
-    public String toString() {
-        return BlockUtils.getNameFromBlock(this.block, this.metadata, this.tag);
-    }
-
 }

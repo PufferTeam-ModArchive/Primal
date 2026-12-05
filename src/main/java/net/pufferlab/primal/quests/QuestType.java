@@ -1,6 +1,5 @@
 package net.pufferlab.primal.quests;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,9 +19,9 @@ import net.pufferlab.primal.utils.TextUtils;
 public class QuestType {
 
     // What this advancement requires
-    private final List<QuestType> dependencies = new ArrayList<>();
+    private final QuestList dependencies = new QuestList();
     // What advancements requires this
-    private final List<QuestType> dependants = new ArrayList<>();
+    private final QuestList dependants = new QuestList();
 
     public static final String learnedQuestLangKey = "quest." + Primal.MODID + ".message.learned.info";
     public final String name;

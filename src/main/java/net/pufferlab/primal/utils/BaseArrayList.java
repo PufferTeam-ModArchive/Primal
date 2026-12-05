@@ -2,8 +2,6 @@ package net.pufferlab.primal.utils;
 
 import java.util.*;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 import org.jetbrains.annotations.NotNull;
@@ -30,11 +28,6 @@ public class BaseArrayList<T> extends AbstractList<T> {
     }
 
     @Override
-    public boolean removeIf(@NotNull Predicate<? super T> filter) {
-        return list.removeIf(filter);
-    }
-
-    @Override
     public T remove(int index) {
         return list.remove(index);
     }
@@ -42,16 +35,6 @@ public class BaseArrayList<T> extends AbstractList<T> {
     @Override
     public boolean remove(Object o) {
         return list.remove(o);
-    }
-
-    @Override
-    public boolean removeAll(Collection<?> c) {
-        return list.removeAll(c);
-    }
-
-    @Override
-    public boolean retainAll(Collection<?> c) {
-        return list.retainAll(c);
     }
 
     @Override
@@ -90,16 +73,6 @@ public class BaseArrayList<T> extends AbstractList<T> {
     }
 
     @Override
-    public boolean addAll(@NotNull Collection<? extends T> c) {
-        return list.addAll(c);
-    }
-
-    @Override
-    public boolean addAll(int index, Collection<? extends T> c) {
-        return list.addAll(index, c);
-    }
-
-    @Override
     public boolean contains(Object o) {
         return list.contains(o);
     }
@@ -117,11 +90,6 @@ public class BaseArrayList<T> extends AbstractList<T> {
     @Override
     public void sort(@Nullable Comparator<? super T> c) {
         list.sort(c);
-    }
-
-    @Override
-    public void replaceAll(@NotNull UnaryOperator<T> operator) {
-        list.replaceAll(operator);
     }
 
     @Override

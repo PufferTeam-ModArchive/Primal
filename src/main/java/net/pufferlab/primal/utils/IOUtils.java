@@ -300,11 +300,33 @@ public class IOUtils {
         return array;
     }
 
+    public static void writeBoolArray(ByteBuf buf, boolean[] array) {
+        buf.writeByte(array.length);
+        buf.writeInt(HashUtils.packBool(array));
+    }
+
+    public static boolean[] readBoolArray(ByteBuf buf) {
+        int length = buf.readByte();
+        int packed = buf.readInt();
+        boolean[] array = new boolean[length];
+        HashUtils.unpackBool(packed, array);
+        return array;
+    }
+
     public static void writeStringList(ByteBuf buf, List<String> array) {
         buf.writeInt(array.size());
         for (int i = 0; i < array.size(); i++) {
             IOUtils.writeString(buf, array.get(i));
         }
+    }
+
+    public static List<String> readStringList(ByteBuf buf) {
+        int length = buf.readInt();
+        List<String> array = new ArrayList<>(length);
+        for (int i = 0; i < length; i++) {
+            array.add(IOUtils.readString(buf));
+        }
+        return array;
     }
 
     public static void writeStringArray(ByteBuf buf, String[] array) {
@@ -319,15 +341,6 @@ public class IOUtils {
         String[] array = new String[length];
         for (int i = 0; i < array.length; i++) {
             array[i] = IOUtils.readString(buf);
-        }
-        return array;
-    }
-
-    public static List<String> readStringList(ByteBuf buf) {
-        int length = buf.readInt();
-        List<String> array = new ArrayList<>(length);
-        for (int i = 0; i < length; i++) {
-            array.add(IOUtils.readString(buf));
         }
         return array;
     }

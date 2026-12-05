@@ -222,22 +222,22 @@ public final class Utils {
     }
 
     public static boolean containsOreDict(Block block, String oreDict) {
-        return containsOreDict(getOrReuseItemStack(block, 0), oreDict);
+        return containsOreDict(getItemStack(block, 0), oreDict);
     }
 
     public static boolean containsOreDict(Block block, int meta, String oreDict) {
-        return containsOreDict(getOrReuseItemStack(block, meta), oreDict);
+        return containsOreDict(getItemStack(block, meta), oreDict);
     }
 
-    public static final Map<Integer, ItemStack> cacheIS = new HashMap<>();
+    public static final MetaMap.Short1<Block, ItemStack> blockIS = new MetaMap.Short1<>();
 
-    public static ItemStack getOrReuseItemStack(Block block, int meta) {
-        int key = getBlockKey(block, meta);
-        if (cacheIS.containsKey(key)) {
-            return cacheIS.get(key);
+    public static ItemStack getItemStack(Block block, int meta) {
+        ItemStack stack = blockIS.get(block, meta);
+        if (stack != null) {
+            return stack;
         }
         ItemStack b = new ItemStack(block, 1, meta);
-        cacheIS.put(key, b);
+        blockIS.put(block, meta, b);
         return b;
     }
 

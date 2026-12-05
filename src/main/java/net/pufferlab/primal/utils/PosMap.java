@@ -3,6 +3,7 @@ package net.pufferlab.primal.utils;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
@@ -13,6 +14,11 @@ import gnu.trove.map.TLongObjectMap;
 import gnu.trove.map.hash.TLongObjectHashMap;
 
 public class PosMap {
+
+    public static interface FunctionLong<R> {
+
+        R apply(long t);
+    }
 
     public static class ConcurrentSingle<T> {
 
@@ -105,6 +111,34 @@ public class PosMap {
                     it.remove();
                 }
             }
+        }
+
+        public T computeIfAbsent(int x, int z, FunctionLong<? extends T> mappingFunction) {
+            Objects.requireNonNull(mappingFunction);
+            long key = HashUtils.packChunkCoord(x, z);
+            T v;
+            if ((v = get(x, z)) == null) {
+                T newValue;
+                if ((newValue = mappingFunction.apply(key)) != null) {
+                    put(x, z, newValue);
+                    return newValue;
+                }
+            }
+            return v;
+        }
+
+        public T computeIfAbsent(int x, int y, int z, FunctionLong<? extends T> mappingFunction) {
+            Objects.requireNonNull(mappingFunction);
+            long key = HashUtils.packCoord(x, y, z);
+            T v;
+            if ((v = get(x, y, z)) == null) {
+                T newValue;
+                if ((newValue = mappingFunction.apply(key)) != null) {
+                    put(x, y, z, newValue);
+                    return newValue;
+                }
+            }
+            return v;
         }
 
         public Collection<T> values() {

@@ -1,10 +1,14 @@
 package net.pufferlab.primal.utils;
 
+import java.util.Collection;
+
 import gnu.trove.map.TIntObjectMap;
 import gnu.trove.map.TLongIntMap;
+import gnu.trove.map.TLongObjectMap;
 import gnu.trove.map.TObjectIntMap;
 import gnu.trove.map.hash.TIntObjectHashMap;
 import gnu.trove.map.hash.TLongIntHashMap;
+import gnu.trove.map.hash.TLongObjectHashMap;
 import gnu.trove.map.hash.TObjectIntHashMap;
 
 public class MetaMap {
@@ -21,14 +25,17 @@ public class MetaMap {
         }
 
         public int getObjectID(K item) {
+            if (item == null) {
+                return noEntryValue;
+            }
             int id = metaMap.get(item);
             if (id != noEntryValue) {
                 return id;
             }
-            int blockID = lastID++;
             if (lastID > 0xFFFF) {
                 throw new IllegalStateException("Maximum object ID reached");
             }
+            int blockID = lastID++;
             metaMap.put(item, blockID);
             return blockID;
         }
@@ -50,10 +57,10 @@ public class MetaMap {
             if (id != noEntryValue) {
                 return id;
             }
-            int blockID = lastID++;
             if (lastID > 0xFFFF) {
                 throw new IllegalStateException("Maximum object ID reached");
             }
+            int blockID = lastID++;
             metaMap.put(item, blockID);
             return blockID;
         }
@@ -80,6 +87,10 @@ public class MetaMap {
             int valueLong = longID.getObjectID(HashUtils.packShort(val1, val2, val3, val4));
             return HashUtils.packShort(value, valueLong);
         }
+
+        public Collection<T> values() {
+            return map.valueCollection();
+        }
     }
 
     public static class Short1<K, T> {
@@ -99,6 +110,46 @@ public class MetaMap {
 
         public int getMetaID(K item, int meta) {
             return HashUtils.packShort(objectID.getObjectID(item), meta);
+        }
+
+        public Collection<T> values() {
+            return map.valueCollection();
+        }
+    }
+
+    public static class Short1String1<K, L, T> {
+
+        private final ObjectID<K> objectID = new ObjectID<>();
+        private final ObjectID<String> stringID = new ObjectID<>();
+        private final TLongObjectMap<T> map = new TLongObjectHashMap<>();
+
+        public void put(K block, int meta, L string, T value) {
+            long id = getMetaID(block, meta, string);
+            map.put(id, value);
+        }
+
+        public T get(K block, int meta, L string) {
+            long id = getMetaID(block, meta, string);
+            return map.get(id);
+        }
+
+        public long getMetaID(K item, int meta, L string) {
+            String str = getString(string);
+            return HashUtils.packShort(objectID.getObjectID(item), meta, stringID.getObjectID(str));
+        }
+
+        public String getString(L string) {
+            if (string instanceof String string1) {
+                return string1;
+            }
+            if (string == null) {
+                return null;
+            }
+            return string.toString();
+        }
+
+        public Collection<T> values() {
+            return map.valueCollection();
         }
     }
 }

@@ -1,7 +1,6 @@
 package net.pufferlab.primal.quests;
 
 import java.util.*;
-import java.util.function.Predicate;
 
 import net.pufferlab.primal.utils.BaseArrayList;
 import net.pufferlab.primal.utils.IOUtils;
@@ -37,16 +36,6 @@ public class QuestList extends BaseArrayList<QuestType> {
     }
 
     @Override
-    public boolean addAll(int index, Collection<? extends QuestType> c) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean addAll(@NotNull Collection<? extends QuestType> c) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
     public boolean add(QuestType t) {
         if (t == null) throw new NullPointerException();
         nameList.add(t.name);
@@ -69,21 +58,6 @@ public class QuestList extends BaseArrayList<QuestType> {
         }
         questSet.remove(o);
         return super.remove(o);
-    }
-
-    @Override
-    protected void removeRange(int fromIndex, int toIndex) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean removeAll(Collection<?> c) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean removeIf(@NotNull Predicate<? super QuestType> filter) {
-        throw new UnsupportedOperationException();
     }
 
     @Override

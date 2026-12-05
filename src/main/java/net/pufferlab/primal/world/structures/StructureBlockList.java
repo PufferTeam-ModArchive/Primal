@@ -5,12 +5,12 @@ import java.util.*;
 import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.pufferlab.primal.utils.BlockUtils;
+import net.pufferlab.primal.utils.MetaMap;
 import net.pufferlab.primal.utils.NBTType;
 
 public class StructureBlockList {
 
-    private final Map<String, StructureBlock> blockMap = new HashMap<>();
+    private final MetaMap.Short1String1<Block, NBTTagCompound, StructureBlock> blockMap = new MetaMap.Short1String1<>();
 
     public StructureBlockList() {
 
@@ -21,16 +21,14 @@ public class StructureBlockList {
     }
 
     public void addStructureBlock(StructureBlock block) {
-        blockMap.put(block.toString(), block);
+        blockMap.put(block.block, block.metadata, block.tag, block);
     }
 
     public void addBlockCoord(Block block, int metadata, NBTTagCompound nbt, int x, int y, int z) {
-        String identifier = BlockUtils.getNameFromBlock(block, metadata, nbt);
-
-        StructureBlock structureBlock = blockMap.get(identifier);
+        StructureBlock structureBlock = blockMap.get(block, metadata, nbt);
         if (structureBlock == null) {
             structureBlock = new StructureBlock(block, metadata, nbt);
-            blockMap.put(identifier, structureBlock);
+            blockMap.put(block, metadata, nbt, structureBlock);
         }
 
         structureBlock.addCoord(x, y, z);
@@ -64,7 +62,7 @@ public class StructureBlockList {
         for (int j = 0; j < blocks.tagCount(); j++) {
             NBTTagCompound blockInfo = blocks.getCompoundTagAt(j);
             StructureBlock structureBlock = new StructureBlock(blockInfo);
-            blockMap.put(structureBlock.toString(), structureBlock);
+            blockMap.put(structureBlock.block, structureBlock.metadata, structureBlock.tag, structureBlock);
         }
     }
 
