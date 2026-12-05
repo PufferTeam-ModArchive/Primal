@@ -15,7 +15,7 @@ public class RecipeList<T extends Recipe> extends BaseArrayList<T> {
     public boolean removeIf(@NotNull Predicate<? super T> filter) {
         recipeIDMap.entrySet()
             .removeIf(t -> filter.test(t.getValue()));
-        return super.removeIf(filter);
+        return list.removeIf(filter);
     }
 
     @Override
