@@ -229,6 +229,19 @@ public class Constants {
 
     public static final PlantType[] plantTypeSpawnable = {dandelion, poppy, blue_orchid, allium, azure_bluet, red_tulip, orange_tulip, white_tulip, pink_tulip, oxeye_daisy, lilac, fern, large_fern, rose_bush, peony, sunflower, golden_rod, calendula};
 
+    public static final WoodType oak =              new WoodType("oak").hasNoLog();
+    public static final WoodType spruce =           new WoodType("spruce").hasNoLog();
+    public static final WoodType birch =            new WoodType("birch").hasNoLog();
+    public static final WoodType jungle =           new WoodType("jungle").hasNoLog();
+    public static final WoodType acacia =           new WoodType("acacia").hasNoLog();
+    public static final WoodType dark_oak =         new WoodType("dark_oak").hasNoLog();
+    public static final WoodType[] woodTypesAll = {oak, spruce, birch, jungle, acacia, dark_oak};
+
+    public static final TreeType oak_tree = new TreeType(oak, "oak_tree", 2, 0.8F, 0.3F, 1.0F, 0.3F, 0.8F);
+    public static final TreeType spruce_tree = new TreeType(spruce, "spruce_tree", 1, 0.3F, 0.0F, 0.6F, 0.0F, 0.4F);
+    public static final TreeType birch_tree = new TreeType(birch, "birch_tree", 1, 0.3F, 0.2F, 0.8F, 0.3F, 0.7F);
+    public static final TreeType[] treeTypeSpawnable = { oak_tree, spruce_tree, birch_tree };
+
     // Food
     public static final FoodType blueberry =    new FoodType("blueberry", 1, 0.6F);
     public static final FoodType strawberry =   new FoodType("strawberry", 1, 0.6F);
@@ -295,14 +308,6 @@ public class Constants {
     public static final CropType[] crops =          {wheat_crop, oat_crop, barley_crop, rye_crop, flax_crop, jute_crop, cotton_crop, sugar_canes_crop, onion_crop, tomatoes_crop, cabbages_crop, carrots_crop, potatoes_crop, garlic_crop, corn_crop};
     public static final CropType[] berries =        {blueberry_crop, strawberry_crop, blackberry_crop};
     public static final FoodType[] foodTypesAll =   Utils.combineArrays(CropType.getFoodTypes(berries), CropType.getFoodTypes(crops), flourItems, doughItems, breadItems);
-
-    public static final WoodType oak =              new WoodType("oak").hasNoLog();
-    public static final WoodType spruce =           new WoodType("spruce").hasNoLog();
-    public static final WoodType birch =            new WoodType("birch").hasNoLog();
-    public static final WoodType jungle =           new WoodType("jungle").hasNoLog();
-    public static final WoodType acacia =           new WoodType("acacia").hasNoLog();
-    public static final WoodType dark_oak =         new WoodType("dark_oak").hasNoLog();
-    public static final WoodType[] woodTypesAll = {oak, spruce, birch, jungle, acacia, dark_oak};
 
     // Misc
     public static final String[] chimneyTypes       = { "brick" };

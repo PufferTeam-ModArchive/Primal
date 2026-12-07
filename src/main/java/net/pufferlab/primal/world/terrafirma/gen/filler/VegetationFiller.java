@@ -4,10 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.pufferlab.primal.Constants;
-import net.pufferlab.primal.utils.BlockUtils;
-import net.pufferlab.primal.utils.PlantType;
-import net.pufferlab.primal.utils.Spline;
-import net.pufferlab.primal.utils.WorldUtils;
+import net.pufferlab.primal.utils.*;
 import net.pufferlab.primal.world.structures.StructureFile;
 import net.pufferlab.primal.world.terrafirma.ChunkBlockData;
 import net.pufferlab.primal.world.terrafirma.ChunkNoiseData;
@@ -89,37 +86,35 @@ public class VegetationFiller implements IBlockLayer {
                                 }
                             }
                         }
-
-                        if (data.random.nextInt(50) == 0) {
-                            if (data.random.nextFloat() < forestSpline.sample(forestness)) {
-                                int num = data.random.nextInt(2) + 1;
-                                int facing = data.random.nextInt(4);
-
-                                if (temperature < 0.45F) {
-                                    StructureFile.loadStructure(
-                                        "spruce_tree_1",
-                                        worldX,
-                                        y,
-                                        worldZ,
-                                        world,
-                                        facing,
-                                        StructureFile.LoadingPosition.ground);
-                                } else {
-                                    StructureFile.loadStructure(
-                                        "oak_tree_" + num,
-                                        worldX,
-                                        y,
-                                        worldZ,
-                                        world,
-                                        facing,
-                                        StructureFile.LoadingPosition.ground);
-                                }
-                            }
-                        }
                     }
                 }
             }
         }
+        for (int i = 0; i < 3; i++) {
+            for (TreeType tree : Constants.treeTypeSpawnable) {
+                if (tree.getChance(data.random)) {
+                    int x = data.random.nextInt(16);
+                    int z = data.random.nextInt(16);
+                    float detail = dataNoise.getDetail(x, z);
+                    float forestness = dataNoise.getForestness(x, z) + (detail * 0.02F);
+
+                    if (data.random.nextFloat() < forestSpline.sample(forestness)) {
+                        float temperature = dataNoise.getTemperature(x, z);
+                        float rainfall = dataNoise.getRainfall(x, z);
+
+                        if (tree.canSpawn(rainfall, temperature)) {
+                            int y = dataNoise.getHeight(x, z);
+                            Block block = data.getBlock(x, y - 1, z);
+                            if (BlockUtils.isGrassBlock(block)) {
+                                placeTree(data, x, y, z, tree);
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+
         for (PlantType plant : Constants.plantTypeSpawnable) {
             if (plant.getChance(data.random)) {
                 int count = data.random.nextInt(4) + 1;
@@ -161,9 +156,23 @@ public class VegetationFiller implements IBlockLayer {
         }
     }
 
+    public void placeTree(ChunkBlockData data, int x, int y, int z, TreeType tree) {
+        int worldX = (data.chunkX << 4) + x;
+        int worldZ = (data.chunkZ << 4) + z;
+        String structure = tree.pickOneStructure(data.random);
+        StructureFile.loadStructure(
+            structure,
+            worldX,
+            y,
+            worldZ,
+            world,
+            data.random.nextInt(4),
+            StructureFile.LoadingPosition.ground);
+    }
+
     public void placePlantSpot(ChunkBlockData data, int x, int y, int z, PlantType plant) {
-        int worldX = data.chunkX + x;
-        int worldZ = data.chunkZ + z;
+        int worldX = (data.chunkX << 4) + x;
+        int worldZ = (data.chunkZ << 4) + z;
         Block block1 = plant.plantBlock;
         int meta1 = plant.plantMeta;
         WorldUtils.setBlockWorldgen(world, worldX, y, worldZ, block1, meta1);

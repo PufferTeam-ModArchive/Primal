@@ -17,8 +17,8 @@ public class PlantType implements IPrimalType {
     public int plantMeta;
     public Block plantBlock2;
     public int plantMeta2;
-    public float rarity;
 
+    public float rarity;
     public float minRainfall = 0.0F;
     public float maxRainfall = 1.0F;
     public float minTemperature = 0.0F;
