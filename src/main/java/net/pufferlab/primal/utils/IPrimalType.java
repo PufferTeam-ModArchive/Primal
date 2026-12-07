@@ -18,6 +18,18 @@ public interface IPrimalType {
 
     default void setMaxInt(Config.Value.Type index, int max) {}
 
+    default float getMinFloat(Config.Value.Type index) {
+        return -1;
+    }
+
+    default void setMinFloat(Config.Value.Type index, float min) {}
+
+    default float getMaxFloat(Config.Value.Type index) {
+        return -1;
+    }
+
+    default void setMaxFloat(Config.Value.Type index, float max) {}
+
     default int getInt(Config.Value.Type index) {
         return -1;
     }

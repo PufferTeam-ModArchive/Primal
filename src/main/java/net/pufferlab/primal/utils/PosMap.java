@@ -185,5 +185,9 @@ public class PosMap {
         public List<T> remove(int x, int z) {
             return map.remove(HashUtils.packChunkCoord(x, z));
         }
+
+        public Collection<List<T>> values() {
+            return map.valueCollection();
+        }
     }
 }

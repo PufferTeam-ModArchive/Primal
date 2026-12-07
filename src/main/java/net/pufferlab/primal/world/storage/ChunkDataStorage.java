@@ -35,7 +35,7 @@ public class ChunkDataStorage {
         ChunkDataStorage.registerClass(ChunkDataTF.name, ChunkDataTF.class);
     }
 
-    public static void registerClass(String name, Class cls) {
+    public static void registerClass(String name, Class<? extends ChunkSavedData> cls) {
         worldClassMap.put(name, cls);
     }
 

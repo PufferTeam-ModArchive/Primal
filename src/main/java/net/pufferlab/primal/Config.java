@@ -173,6 +173,16 @@ public enum Config {
         "The humidity value of the different soil types, it will determine where they spawn."),
     oreVeinsHeightRangeTF(Module.world$terrafirma, new Range(Constants.veinTypesAll, Value.Type.heightTF),
         "The corresponding min/max Y Value that the ores will be able to spawn."),
+    plantRainfallRangeTF(Module.world$terrafirma, new RangeFloat(Constants.plantTypeSpawnable, Value.Type.rainfallTF),
+        "The rainfall range that different plant types will spawn."),
+    plantTemperatureRangeTF(Module.world$terrafirma,
+        new RangeFloat(Constants.plantTypeSpawnable, Value.Type.temperatureTF),
+        "The temperature range that different plant types will spawn."),
+    treeRainfallRangeTF(Module.world$terrafirma, new RangeFloat(Constants.treeTypeSpawnable, Value.Type.rainfallTF),
+        "The rainfall range that different tree types will spawn."),
+    treeTemperatureRangeTF(Module.world$terrafirma,
+        new RangeFloat(Constants.treeTypeSpawnable, Value.Type.temperatureTF),
+        "The temperature range that different tree types will spawn."),
 
     // Mixins
     simplifyDebugMenu(Module.fixes, true, "Remove useless info from the debug (F3) menu"),
@@ -477,7 +487,9 @@ public enum Config {
             forging,
             welding,
             humidity,
-            humidityTF
+            humidityTF,
+            rainfallTF,
+            temperatureTF
         }
     }
 
@@ -526,6 +538,65 @@ public enum Config {
                         String[] hs = spl[1].split("-");
                         int min = Integer.parseInt(hs[0]);
                         int max = Integer.parseInt(hs[1]);
+                        minMap.put(ore, min);
+                        maxMap.put(ore, max);
+                    }
+                }
+            } catch (Exception e) {
+                throwInvalidConfig(config);
+            }
+        }
+
+        public boolean hasValidRange(String string) {
+            return minMap.containsKey(string) && maxMap.containsKey(string);
+        }
+    }
+
+    public static class RangeFloat extends Value {
+
+        private final TObjectFloatMap<String> minMap = new TObjectFloatHashMap<>();
+        private final TObjectFloatMap<String> maxMap = new TObjectFloatHashMap<>();
+
+        public RangeFloat(IPrimalType[] types) {
+            super(types);
+        }
+
+        public RangeFloat(IPrimalType[] types, Type index) {
+            super(types, index);
+        }
+
+        public String[] getDefault() {
+            IPrimalType[] types = getTypes();
+            Type index = getIndex();
+            String[] list = new String[types.length];
+            for (int i = 0; i < types.length; i++) {
+                list[i] = types[i].getName() + "=" + types[i].getMinFloat(index) + "-" + types[i].getMaxFloat(index);
+            }
+            return list;
+        }
+
+        public void updateValues() {
+            Type index = getIndex();
+            for (IPrimalType type : getTypes()) {
+                String name = type.getName();
+                if (hasValidRange(name)) {
+                    type.setMinFloat(index, minMap.get(name));
+                    type.setMaxFloat(index, maxMap.get(name));
+                }
+            }
+        }
+
+        public void genMap() {
+            Config config = getConfig();
+            String[] priorityOverride = config.getStringList();
+            try {
+                for (String s : priorityOverride) {
+                    String[] spl = s.split("=");
+                    if (spl.length == 2) {
+                        String ore = spl[0];
+                        String[] hs = spl[1].split("-");
+                        float min = Float.parseFloat(hs[0]);
+                        float max = Float.parseFloat(hs[1]);
                         minMap.put(ore, min);
                         maxMap.put(ore, max);
                     }

@@ -2,6 +2,8 @@ package net.pufferlab.primal.utils;
 
 import java.util.Random;
 
+import net.pufferlab.primal.Config;
+
 public class TreeType implements IPrimalType {
 
     String name;
@@ -56,5 +58,47 @@ public class TreeType implements IPrimalType {
     @Override
     public String getName() {
         return name;
+    }
+
+    @Override
+    public void setMinFloat(Config.Value.Type index, float min) {
+        if (index == Config.Value.Type.rainfallTF) {
+            this.minRainfall = min;
+        }
+        if (index == Config.Value.Type.temperatureTF) {
+            this.minTemperature = min;
+        }
+    }
+
+    @Override
+    public float getMinFloat(Config.Value.Type index) {
+        if (index == Config.Value.Type.rainfallTF) {
+            return this.minRainfall;
+        }
+        if (index == Config.Value.Type.temperatureTF) {
+            return this.minTemperature;
+        }
+        return 0.0F;
+    }
+
+    @Override
+    public void setMaxFloat(Config.Value.Type index, float max) {
+        if (index == Config.Value.Type.rainfallTF) {
+            this.maxRainfall = max;
+        }
+        if (index == Config.Value.Type.temperatureTF) {
+            this.maxTemperature = max;
+        }
+    }
+
+    @Override
+    public float getMaxFloat(Config.Value.Type index) {
+        if (index == Config.Value.Type.rainfallTF) {
+            return this.maxRainfall;
+        }
+        if (index == Config.Value.Type.temperatureTF) {
+            return this.maxTemperature;
+        }
+        return 0.0F;
     }
 }
