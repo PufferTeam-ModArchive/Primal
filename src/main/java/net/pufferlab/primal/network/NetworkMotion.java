@@ -1,15 +1,15 @@
 package net.pufferlab.primal.network;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.pufferlab.primal.tileentities.IMotion;
+import net.pufferlab.primal.utils.TileList;
 
 public class NetworkMotion {
 
-    List<IMotion> tiles = new ArrayList<>();
+    List<IMotion> tiles = new TileList<>();
     IMotion generator;
     boolean spreadSpeed;
     float totalTorque;
@@ -93,7 +93,7 @@ public class NetworkMotion {
     }
 
     public List<IMotion> getConnectedTiles(IMotion te) {
-        List<IMotion> connected = new ArrayList<>();
+        List<IMotion> connected = new TileList<>();
         connected.add(te);
         int connection = 0;
         for (ForgeDirection direction : ForgeDirection.VALID_DIRECTIONS) {

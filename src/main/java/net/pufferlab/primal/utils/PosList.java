@@ -2,17 +2,22 @@ package net.pufferlab.primal.utils;
 
 import gnu.trove.list.TLongList;
 import gnu.trove.list.array.TLongArrayList;
+import gnu.trove.set.TLongSet;
+import gnu.trove.set.hash.TLongHashSet;
 
 public class PosList {
 
     TLongList coords = new TLongArrayList();
+    TLongSet coordsSet = new TLongHashSet();
 
     public void add(int x, int y, int z) {
-        coords.add(HashUtils.packCoord(x, y, z));
+        long p = HashUtils.packCoord(x, y, z);
+        coords.add(p);
+        coordsSet.add(p);
     }
 
     public boolean contains(int x, int y, int z) {
-        return coords.contains(HashUtils.packCoord(x, y, z));
+        return coordsSet.contains(HashUtils.packCoord(x, y, z));
     }
 
     public long get(int i) {
