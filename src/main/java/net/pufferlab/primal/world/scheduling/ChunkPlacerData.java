@@ -97,9 +97,9 @@ public class ChunkPlacerData extends WorldSavedData {
     public static void tickPlacement(World world, int chunkX, int chunkZ) {
         ChunkPlacerData placer = get(world);
 
+        IChunkProvider provider = world.getChunkProvider();
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
-                IChunkProvider provider = world.getChunkProvider();
 
                 if (provider.chunkExists(chunkX + x, chunkZ + z)) {
                     ChunkBlockHolder data = placer.chunkDataMap.remove(chunkX + x, chunkZ + z);

@@ -80,8 +80,8 @@ public class VeinFiller implements IBlockLayer {
         for (int l = 0; l < 3; ++l) {
             int x = rand.nextInt(16);
             int z = rand.nextInt(16);
-            int worldX = data.chunkX + x;
-            int worldZ = data.chunkZ + z;
+            int worldX = (data.chunkX << 4) + x;
+            int worldZ = (data.chunkZ << 4) + z;
             int y = data.getHeight(x, z);
 
             if (blockData.getBlock(x, y, z) == Blocks.air) {
