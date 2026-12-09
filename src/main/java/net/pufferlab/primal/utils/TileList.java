@@ -16,6 +16,13 @@ public class TileList<T extends ITile> extends BaseArrayList<T> {
     }
 
     @Override
+    public T remove(int index) {
+        T t = super.remove(index);
+        coordsSet.remove(HashUtils.packCoord(t.x(), t.y(), t.z()));
+        return t;
+    }
+
+    @Override
     public boolean remove(Object o) {
         if (o instanceof ITile t) {
             coordsSet.remove(HashUtils.packCoord(t.x(), t.y(), t.z()));
