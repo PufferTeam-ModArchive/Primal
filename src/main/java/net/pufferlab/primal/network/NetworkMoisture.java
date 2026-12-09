@@ -1,6 +1,5 @@
 package net.pufferlab.primal.network;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
@@ -10,10 +9,11 @@ import net.pufferlab.primal.tileentities.ITile;
 import net.pufferlab.primal.tileentities.TileEntityFarmland;
 import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.PosList;
+import net.pufferlab.primal.utils.TileList;
 
 public class NetworkMoisture {
 
-    List<ITile> tiles = new ArrayList<>();
+    List<ITile> tiles = new TileList<>();
     PosList waterBlocks = new PosList();
 
     public static void generateNetwork(ITile te) {
@@ -62,7 +62,7 @@ public class NetworkMoisture {
     }
 
     public List<ITile> getConnectedTiles(ITile te) {
-        List<ITile> connected = new ArrayList<>();
+        List<ITile> connected = new TileList<>();
         connected.add(te);
         if (te instanceof TileEntityFarmland) {
             for (ForgeDirection direction : BlockUtils.sideXZDirections) {
