@@ -86,8 +86,8 @@ public class TileEntityLogPile extends TileEntityInventory implements IHeatable,
         for (int i = bottomY; i < topY; i++) {
             TileEntity te = this.worldObj.getTileEntity(x, i, z);
             if (te instanceof TileEntityLogPile tef) {
-                int logs = tef.getAmountItemInPile() / 2;
-                tef.coalAmount += Math.min(logs, 8);
+                int logs = Mth.floor(((float) tef.getAmountItemInPile()) * Config.logPileCoalRatio.getFloat());
+                tef.coalAmount += Mth.clamp(logs, 0, 8);
 
                 tef.syncMetaWithAmount();
                 totalAmount += tef.coalAmount;

@@ -62,6 +62,7 @@ public enum Config {
     // Log Pile
     logPileSmeltTime(Module.early_game, 20 * 120,
         "The time in ticks that it will take the LogPile to smelt into charcoal."),
+    logPileCoalRatio(Module.early_game, 0.5F, "The ratio used to calculate how many coal per log pile"),
 
     // Torch
     litTorches(Module.early_game$lighting, true, "Put to false if you don't want to enable the torches with burn time"),
