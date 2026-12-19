@@ -99,10 +99,19 @@ public class Mth {
     }
 
     public static int toInt(long value) {
-        if ((int) value != value) {
+        int valueInt = (int) value;
+        if (valueInt != value) {
             return Integer.MAX_VALUE;
         }
-        return (int) value;
+        return valueInt;
+    }
+
+    public static byte toByte(int value) {
+        byte valueByte = (byte) value;
+        if (valueByte != value) {
+            return Byte.MAX_VALUE;
+        }
+        return valueByte;
     }
 
     public static int parseInt(String number) {

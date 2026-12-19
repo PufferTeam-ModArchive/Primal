@@ -14,6 +14,8 @@ import net.pufferlab.primal.world.scheduling.HeatInfo;
 import net.pufferlab.primal.world.scheduling.ScheduleManager;
 import net.pufferlab.primal.world.scheduling.Task;
 
+import io.netty.buffer.ByteBuf;
+
 public class TileEntityCast extends TileEntityFluidInventory implements IHeatable, IScheduledTile {
 
     public ScheduleManager manager = new ScheduleManager(Task.heat);
@@ -42,6 +44,14 @@ public class TileEntityCast extends TileEntityFluidInventory implements IHeatabl
     }
 
     @Override
+    public void readFromBuffer(ByteBuf buf) {
+        super.readFromBuffer(buf);
+
+        heat.readFromBuffer(buf);
+        this.castIndex = buf.readInt();
+    }
+
+    @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
 
@@ -50,17 +60,11 @@ public class TileEntityCast extends TileEntityFluidInventory implements IHeatabl
     }
 
     @Override
-    public void readFromNBTPacket(NBTTagCompound tag) {
-        super.readFromNBTPacket(tag);
-        heat.readFromNBT(tag);
-        this.castIndex = tag.getInteger("castIndex");
-    }
+    public void writeToBuffer(ByteBuf buf) {
+        super.writeToBuffer(buf);
 
-    @Override
-    public void writeToNBTPacket(NBTTagCompound tag) {
-        super.writeToNBTPacket(tag);
-        heat.writeToNBT(tag);
-        tag.setInteger("castIndex", this.castIndex);
+        heat.writeToBuffer(buf);
+        buf.writeInt(this.castIndex);
     }
 
     @Override

@@ -3,8 +3,12 @@ package net.pufferlab.primal.recipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.pufferlab.primal.Config;
 import net.pufferlab.primal.Primal;
+import net.pufferlab.primal.utils.IOUtils;
 import net.pufferlab.primal.utils.IPrimalType;
+import net.pufferlab.primal.utils.Mth;
 import net.pufferlab.primal.utils.Utils;
+
+import io.netty.buffer.ByteBuf;
 
 public enum AnvilAction implements IPrimalType {
 
@@ -44,16 +48,39 @@ public enum AnvilAction implements IPrimalType {
                 if (actions[i] == null) {
                     actionsID[i] = -1;
                 } else {
-                    actionsID[i] = (byte) actions[i].id;
+                    actionsID[i] = Mth.toByte(actions[i].id);
                 }
             }
             tag.setByteArray("workActions", actionsID);
         }
     }
 
+    public static void writeToBuffer(ByteBuf buf, AnvilAction[] actions) {
+        if (actions != null) {
+            byte[] actionsID = new byte[actions.length];
+            for (int i = 0; i < actions.length; i++) {
+                if (actions[i] == null) {
+                    actionsID[i] = -1;
+                } else {
+                    actionsID[i] = Mth.toByte(actions[i].id);
+                }
+            }
+            IOUtils.writeByteArray(buf, actionsID);
+        }
+    }
+
     public static void readFromNBT(NBTTagCompound tag, AnvilAction[] actions) {
-        if (tag.hasKey("workActions")) {
+        if (actions != null && tag.hasKey("workActions")) {
             byte[] actionsID = tag.getByteArray("workActions");
+            for (int i = 0; i < actionsID.length; i++) {
+                actions[i] = AnvilAction.get(actionsID[i]);
+            }
+        }
+    }
+
+    public static void readFromBuffer(ByteBuf buf, AnvilAction[] actions) {
+        if (actions != null) {
+            byte[] actionsID = IOUtils.readByteArray(buf);
             for (int i = 0; i < actionsID.length; i++) {
                 actions[i] = AnvilAction.get(actionsID[i]);
             }

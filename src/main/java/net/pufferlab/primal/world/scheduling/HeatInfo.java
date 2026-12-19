@@ -5,6 +5,8 @@ import net.minecraft.world.World;
 import net.pufferlab.primal.utils.HeatUtils;
 import net.pufferlab.primal.world.GlobalTickingData;
 
+import io.netty.buffer.ByteBuf;
+
 public class HeatInfo {
 
     public long worldTime;
@@ -23,11 +25,25 @@ public class HeatInfo {
         HeatUtils.setTemperatureToNBT(tag, this.lastTemperature);
     }
 
+    public void writeToBuffer(ByteBuf buf) {
+        buf.writeLong(this.worldTime);
+        buf.writeInt(this.maxTemperature);
+        buf.writeFloat(this.multiplier);
+        buf.writeInt(this.lastTemperature);
+    }
+
     public void readFromNBT(NBTTagCompound tag) {
         this.worldTime = HeatUtils.getWorldTimeFromNBT(tag);
         this.maxTemperature = HeatUtils.getMaxTemperatureFromNBT(tag);
         this.multiplier = HeatUtils.getMultiplierFromNBT(tag);
         this.lastTemperature = HeatUtils.getTemperatureFromNBT(tag);
+    }
+
+    public void readFromBuffer(ByteBuf buf) {
+        this.worldTime = buf.readLong();
+        this.maxTemperature = buf.readInt();
+        this.multiplier = buf.readFloat();
+        this.lastTemperature = buf.readInt();
     }
 
     public void setTemperatureInfo(long worldTime, int maxTemperature, float multiplier, int lastTemperature) {

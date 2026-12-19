@@ -9,13 +9,12 @@ import net.pufferlab.primal.Config;
 import net.pufferlab.primal.Registry;
 import net.pufferlab.primal.utils.BlockUtils;
 import net.pufferlab.primal.utils.ItemUtils;
+import net.pufferlab.primal.utils.Mth;
+import net.pufferlab.primal.world.scheduling.Task;
 
-public class TileEntityLogPile extends TileEntityInventory implements IHeatable {
+public class TileEntityLogPile extends TileEntityInventory implements IHeatable, IScheduledTile {
 
-    public int timePassed;
     public int timeExposed;
-    public int timeFired;
-    public boolean hasConverted;
     public boolean isExposed;
     public int coalAmount;
 
@@ -24,15 +23,16 @@ public class TileEntityLogPile extends TileEntityInventory implements IHeatable 
         this.isExposed = false;
     }
 
+    public int getLogSmeltTime() {
+        return Config.logPileSmeltTime.getInt();
+    }
+
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         super.readFromNBT(compound);
 
-        this.timePassed = compound.getInteger("timePassed");
         this.timeExposed = compound.getInteger("timeExposed");
-        this.timeFired = compound.getInteger("timeFired");
         this.coalAmount = compound.getInteger("coalAmount");
-        this.hasConverted = compound.getBoolean("hasConverted");
         this.isExposed = compound.getBoolean("isExposed");
     }
 
@@ -40,11 +40,8 @@ public class TileEntityLogPile extends TileEntityInventory implements IHeatable 
     public void writeToNBT(NBTTagCompound compound) {
         super.writeToNBT(compound);
 
-        compound.setInteger("timePassed", this.timePassed);
         compound.setInteger("timeExposed", this.timeExposed);
-        compound.setInteger("timeFired", this.timeFired);
         compound.setInteger("coalAmount", this.coalAmount);
-        compound.setBoolean("hasConverted", this.hasConverted);
         compound.setBoolean("isExposed", this.isExposed);
     }
 
@@ -60,110 +57,148 @@ public class TileEntityLogPile extends TileEntityInventory implements IHeatable 
             setFired(true);
         }
         if (isFired) {
-            timeFired++;
-            if (timeFired > 60) {
-                for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-                    TileEntity te = worldObj
-                        .getTileEntity(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ);
-                    if (te instanceof TileEntityLogPile tef) {
-                        tef.setFired(true);
-                    }
+            if (!isExposed) {
+                if (!BlockUtils.hasSolidWallsTop(this.worldObj, this.xCoord, this.yCoord, this.zCoord)) {
+                    timeExposed++;
                 }
-                timeFired = 0;
-            }
-            if (!BlockUtils.hasSolidWallsTop(this.worldObj, this.xCoord, this.yCoord, this.zCoord)) {
-                timeExposed++;
-            }
-            if (timeExposed > 60) {
-                setExposed(true);
-                timeExposed = 0;
-            }
-            if (isExposed) {
-                for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-                    TileEntity te = worldObj
-                        .getTileEntity(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ);
-                    if (te instanceof TileEntityLogPile tef) {
-                        tef.setExposed(true);
-                    }
+                if (timeExposed > 60) {
+                    setExposed(true);
+                    timeExposed = 0;
                 }
-            }
-            if (!hasConverted) {
-                int logs = getAmountItemInPile() / 2;
-                this.coalAmount = Math.min(logs, 8);
-                hasConverted = true;
-                markDirty();
-            }
-            TileEntity below = worldObj.getTileEntity(xCoord, yCoord - 1, zCoord);
-            if (below instanceof TileEntityLogPile tef) {
-                int spaceBelow = 8 - tef.coalAmount;
-                int movable = Math.min(this.coalAmount, spaceBelow);
-
-                if (movable > 0) {
-                    this.coalAmount -= movable;
-                    this.markDirty();
-                    tef.coalAmount += movable;
-                    tef.markDirty();
-                }
-            }
-            this.timePassed++;
-        }
-        boolean reset = false;
-        if (!worldObj.isRemote) {
-            if (this.timePassed > Config.logPileSmeltTime.getInt()) {
-                this.syncMetaWithAmount();
-                for (int i = 0; i < getSizeInventory(); i++) {
-                    this.setInventorySlotContentsUpdate(i);
-                }
-                reset = true;
             }
         }
+    }
 
-        if (reset) {
+    public void smeltIntoCoal() {
+        int x = this.xCoord;
+        int y = this.yCoord;
+        int z = this.zCoord;
+        int bottomY = y;
+        while (this.worldObj.getTileEntity(x, bottomY, z) instanceof TileEntityLogPile) {
+            bottomY--;
+        }
+        int topY = y;
+        while (this.worldObj.getTileEntity(x, topY, z) instanceof TileEntityLogPile) {
+            topY++;
+        }
+
+        int totalAmount = 0;
+        for (int i = bottomY; i < topY; i++) {
+            TileEntity te = this.worldObj.getTileEntity(x, i, z);
+            if (te instanceof TileEntityLogPile tef) {
+                int logs = tef.getAmountItemInPile() / 2;
+                tef.coalAmount += Math.min(logs, 8);
+
+                tef.syncMetaWithAmount();
+                totalAmount += tef.coalAmount;
+                tef.markDirty();
+            }
+        }
+        for (int i = bottomY; i < topY; i++) {
+            TileEntity te = this.worldObj.getTileEntity(x, i, z);
+            if (te instanceof TileEntityLogPile tef) {
+                int amountTaken = Mth.clamp(totalAmount, 0, 8);
+                totalAmount -= amountTaken;
+                tef.coalAmount = amountTaken;
+                tef.intoCorrectPile();
+            }
+        }
+    }
+
+    public void intoCorrectPile() {
+        if (this.isExposed) {
+            setAshPile(this.xCoord, this.yCoord, this.zCoord);
+        } else {
+            setCoalPile(this.xCoord, this.yCoord, this.zCoord);
+        }
+    }
+
+    public void setAshPile(int x, int y, int z) {
+        TileEntity te0 = this.worldObj.getTileEntity(x, y, z);
+        if (te0 instanceof TileEntityLogPile tef) {
+            if (tef.removeIfPossible()) return;
+        }
+        this.worldObj.setBlock(x, y, z, Registry.ash_pile, 0, 4);
+        TileEntity te = this.worldObj.getTileEntity(x, y, z);
+        if (te instanceof TileEntityAshPile tef) {
+            for (int i = 0; i < this.coalAmount; i++) {
+                tef.setInventorySlotContentsUpdate(
+                    i,
+                    ItemUtils.getModItem("ash", 1)
+                        .copy());
+            }
+            tef.syncMetaWithAmount();
+            tef.markDirty();
+        }
+    }
+
+    public void setCoalPile(int x, int y, int z) {
+        TileEntity te0 = this.worldObj.getTileEntity(x, y, z);
+        if (te0 instanceof TileEntityLogPile tef) {
+            if (tef.removeIfPossible()) return;
+        }
+        this.worldObj.setBlock(x, y, z, Registry.charcoal_pile, 0, 4);
+        TileEntity te = this.worldObj.getTileEntity(x, y, z);
+        if (te instanceof TileEntityCharcoalPile tef) {
+            for (int i = 0; i < this.coalAmount; i++) {
+                tef.setInventorySlotContentsUpdate(
+                    i,
+                    ItemUtils.getItem("minecraft:coal:1:1")
+                        .copy());
+            }
+            tef.syncMetaWithAmount();
+            tef.markDirty();
+        }
+    }
+
+    public boolean removeIfPossible() {
+        this.removeAllSchedule();
+        for (int i = 0; i < getSizeInventory(); i++) {
+            this.setInventorySlotContentsUpdate(i);
+        }
+        if (this.coalAmount <= 0) {
+            Block blockAbove = this.worldObj.getBlock(this.xCoord, this.yCoord + 1, this.zCoord);
             if (blockAbove.getMaterial() == Material.fire) {
                 this.worldObj.setBlockToAir(this.xCoord, this.yCoord + 1, this.zCoord);
             }
-            this.timePassed = 0;
-            int x = this.xCoord;
-            int y = this.yCoord;
-            int z = this.zCoord;
-            this.worldObj.setBlockToAir(this.xCoord, this.yCoord, this.zCoord);
-            this.markDirty();
-            if (this.coalAmount > 0) {
-                if (this.isExposed) {
-                    this.worldObj.setBlock(x, y, z, Registry.ash_pile, 0, 4);
-                    TileEntity te = this.worldObj.getTileEntity(x, y, z);
-                    if (te instanceof TileEntityAshPile tef) {
-                        for (int i = 0; i < this.coalAmount; i++) {
-                            tef.setInventorySlotContentsUpdate(
-                                i,
-                                ItemUtils.getModItem("ash", 1)
-                                    .copy());
-                        }
-                        tef.syncMetaWithAmount();
-                        tef.markDirty();
-                    }
-                } else {
-                    this.worldObj.setBlock(x, y, z, Registry.charcoal_pile, 0, 4);
-                    TileEntity te = this.worldObj.getTileEntity(x, y, z);
-                    if (te instanceof TileEntityCharcoalPile tef) {
-                        for (int i = 0; i < this.coalAmount; i++) {
-                            tef.setInventorySlotContentsUpdate(
-                                i,
-                                ItemUtils.getItem("minecraft:coal:1:1")
-                                    .copy());
-                        }
-                        tef.syncMetaWithAmount();
-                        tef.markDirty();
-                    }
-                }
+            return this.worldObj.setBlockToAir(this.xCoord, this.yCoord, this.zCoord);
+        }
+        return false;
+    }
 
+    public void spreadExposure() {
+        for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+            TileEntity te = worldObj
+                .getTileEntity(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ);
+            if (te instanceof TileEntityLogPile tef) {
+                tef.setExposed(true);
             }
+        }
+    }
+
+    public void spreadFire() {
+        for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+            TileEntity te = worldObj
+                .getTileEntity(this.xCoord + dir.offsetX, this.yCoord + dir.offsetY, this.zCoord + dir.offsetZ);
+            if (te instanceof TileEntityLogPile tef) {
+                tef.setFired(true);
+            }
+        }
+    }
+
+    @Override
+    public void onScheduleTask(Task task, long taskTime) {
+        IScheduledTile.super.onScheduleTask(task, taskTime);
+
+        if (task == Task.process) {
+            smeltIntoCoal();
         }
     }
 
     public void setExposed(boolean state) {
         if (this.isExposed != state) {
             this.isExposed = state;
+            spreadExposure();
             this.markDirty();
         }
     }
@@ -186,10 +221,16 @@ public class TileEntityLogPile extends TileEntityInventory implements IHeatable 
         return true;
     }
 
+    public void sendContentUpdate() {
+        addSchedule(getLogSmeltTime(), Task.process);
+    }
+
     @Override
     public void setFired(boolean state) {
         if (this.isFired != state) {
             this.isFired = state;
+            sendContentUpdate();
+            spreadFire();
             this.updateTEState();
         }
     }

@@ -9,6 +9,8 @@ import net.pufferlab.primal.recipes.AnvilRecipe;
 import net.pufferlab.primal.utils.*;
 import net.pufferlab.primal.world.GlobalTickingData;
 
+import io.netty.buffer.ByteBuf;
+
 public class TileEntityAnvil extends TileEntityInventory {
 
     public AnvilAction[] workActions = new AnvilAction[3];
@@ -41,21 +43,21 @@ public class TileEntityAnvil extends TileEntityInventory {
     }
 
     @Override
-    public void writeToNBTPacket(NBTTagCompound tag) {
-        super.writeToNBTPacket(tag);
-        AnvilAction.writeToNBT(tag, this.workActions);
+    public void writeToBuffer(ByteBuf buf) {
+        super.writeToBuffer(buf);
+        AnvilAction.writeToBuffer(buf, this.workActions);
 
-        tag.setInteger("workLine", this.workLine);
-        tag.setString("recipeID", this.recipeID);
+        buf.writeInt(this.workLine);
+        IOUtils.writeString(buf, this.recipeID);
     }
 
     @Override
-    public void readFromNBTPacket(NBTTagCompound tag) {
-        super.readFromNBTPacket(tag);
-        AnvilAction.readFromNBT(tag, this.workActions);
+    public void readFromBuffer(ByteBuf buf) {
+        super.readFromBuffer(buf);
+        AnvilAction.readFromBuffer(buf, this.workActions);
 
-        this.workLine = tag.getInteger("workLine");
-        this.recipeID = tag.getString("recipeID");
+        this.workLine = buf.readInt();
+        this.recipeID = IOUtils.readString(buf);
     }
 
     public boolean onWorkButtonClick(ItemStack heldItem, int buttonID) {
